@@ -1,0 +1,57 @@
+ENTERPRISE AI CAPSTONE - FINAL SUBMISSION CHECKLIST
+
+APPLICATION
+[x] FastAPI application implemented
+[x] Health endpoint verified
+[x] Monitoring and authentication controls implemented
+[x] API and component test suite: 35 passed
+[ ] Final browser UI demonstration
+[ ] Capture application and API screenshots
+
+DATA AND MACHINE LEARNING
+[x] Data ingestion, cleaning and EDA pipeline
+[x] Five EDA charts generated
+[x] Churn and revenue models trained
+[x] Ticket classifier trained on 56 records
+[x] Model evaluation reports generated
+[x] Synthetic data and revenue proxy limitations documented
+
+NLP
+[x] Word2Vec experiment completed
+[x] PyTorch classifier training completed
+[x] DistilBERT fine-tuning completed
+[x] GloVe exploration completed
+[ ] Expand labeled data for production-quality evaluation
+
+RAG
+[x] 52 policy corpus files available
+[x] Hybrid BM25 and vector retrieval implemented
+[x] Reciprocal Rank Fusion implemented
+[x] 30-question retrieval benchmark recorded
+[x] Local faithfulness evaluation recorded separately
+[x] Four abstentions reported
+[ ] Official RAGAS faithfulness target of 0.85 achieved
+    NOTE: Latest official run scored 0.72 average faithfulness (target 0.85): 25 scored answers, 4 abstentions, 1 failed. Target not achieved.
+
+AGENT AND OPERATIONS
+[x] Six business agent tools implemented
+[x] Bounded agent execution and memory implemented
+[x] Human approval workflow implemented
+[x] Local mock email and CRM actions
+[x] Prompt injection and PII safeguards implemented
+[ ] Final end-to-end approval demonstration
+
+DATABASE AND DELIVERY
+[x] SQLite backend implemented and tested
+[ ] PostgreSQL connection verified
+[ ] pgvector configured and verified if required
+[x] README updated
+[ ] Architecture and extension documentation reviewed
+[ ] Final presentation reviewed
+
+FINAL STATUS
+Full automated test suite: 35 passed, 0 failed.
+No ZIP packaging required.
+External email and CRM actions are not performed.
+Official RAGAS faithfulness target is not claimed as achieved.
+

@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+*.pyc
+data/platform.db
+artifacts/*.joblib
+artifacts/*.pt
+reports/*.png
+.env
+.venv/
+.venv312/
+*.pyc
+.pytest_cache/
+.coverage

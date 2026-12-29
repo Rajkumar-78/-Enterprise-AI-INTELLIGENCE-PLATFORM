@@ -1,0 +1,153 @@
+{
+  "classification": {
+    "logistic": {
+      "accuracy": 0.9736842105263158,
+      "precision": 0.9230769230769231,
+      "recall": 1.0,
+      "f1": 0.96,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          25,
+          1
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "best_params": {
+        "model__C": 1.0
+      },
+      "best_cv_f1": 0.8804636591478697
+    },
+    "decision_tree": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          26,
+          0
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cross_validation_f1_mean": 0.930897435897436,
+      "cross_validation_f1_std": 0.04006979446747077
+    },
+    "random_forest": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          26,
+          0
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "best_params": {
+        "model__max_depth": null,
+        "model__n_estimators": 100
+      },
+      "best_cv_f1": 0.955897435897436
+    },
+    "xgboost": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          26,
+          0
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "cross_validation_f1_mean": 0.9405128205128206,
+      "cross_validation_f1_std": 0.03000766941195443
+    }
+  },
+  "regression": {
+    "linear_regression": {
+      "mae": 3.406865433039217e-12,
+      "cross_validation_mae_mean": 1.931968507001024e-12,
+      "cross_validation_mae_std": 6.286540195058013e-13,
+      "target_note": "Synthetic proxy generated from customer attributes; not transaction revenue."
+    },
+    "ridge": {
+      "mae": 46.0161743513911,
+      "cross_validation_mae_mean": 63.024956854716194,
+      "cross_validation_mae_std": 9.764183713839342,
+      "target_note": "Synthetic proxy generated from customer attributes; not transaction revenue."
+    },
+    "lasso": {
+      "mae": 1.2579863158636082,
+      "cross_validation_mae_mean": 1.0975951194992863,
+      "cross_validation_mae_std": 0.12226422745216838,
+      "target_note": "Synthetic proxy generated from customer attributes; not transaction revenue."
+    }
+  },
+  "customer_segmentation": {
+    "selected_k_by_silhouette": 7,
+    "silhouette_score": 0.3218462004725308,
+    "elbow_curve": [
+      {
+        "k": 2,
+        "inertia": 325.421766868791,
+        "silhouette": 0.25726199686558865
+      },
+      {
+        "k": 3,
+        "inertia": 248.22760231075296,
+        "silhouette": 0.2732958624994842
+      },
+      {
+        "k": 4,
+        "inertia": 198.09348537461088,
+        "silhouette": 0.29552743394990616
+      },
+      {
+        "k": 5,
+        "inertia": 163.23812137219338,
+        "silhouette": 0.3035098493669584
+      },
+      {
+        "k": 6,
+        "inertia": 137.16965833116473,
+        "silhouette": 0.30430873152423704
+      },
+      {
+        "k": 7,
+        "inertia": 116.91678023569997,
+        "silhouette": 0.3218462004725308
+      },
+      {
+        "k": 8,
+        "inertia": 100.6475862058078,
+        "silhouette": 0.3162596147727497
+      }
+    ]
+  },
+  "leakage_audit": {
+    "split_before_fit": true,
+    "preprocessing_inside_pipeline": true,
+    "target_excluded_from_features": true,
+    "date_fields_available_in_source": false,
+    "note": "No signup/transaction date exists in customers.csv; date features are only derived if a date field is later supplied."
+  }
+}

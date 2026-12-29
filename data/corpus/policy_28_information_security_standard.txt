@@ -1,0 +1,1 @@
+Information Security Standard\n\nUse multifactor authentication. Never share passwords or API keys. Report suspicious links and unexpected access requests to the security team.\n\nDocument ID: DOC-028. Version: 1.0. Effective date: 2026-01-01.\n

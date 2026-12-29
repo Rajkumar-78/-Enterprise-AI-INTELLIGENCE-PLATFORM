@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise AI | Command Center</title>
+<style>
+:root {
+  --navy:#10172a;
+  --navy2:#19243d;
+  --blue:#5267f5;
+  --purple:#875cf5;
+  --bg:#f5f7fc;
+  --text:#202944;
+  --muted:#8490a8;
+  --border:#e9edf5;
+  --white:#fff;
+  --green:#16a779;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;background:var(--navy);color:white;padding:25px 17px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:10}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 9px 32px}
+.brand-icon{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#6677ff,#9c65f8);display:grid;place-items:center;font-size:21px;font-weight:800}
+.brand strong{font-size:15px;letter-spacing:.2px}
+.brand small{display:block;color:#9aa7c1;font-size:10px;margin-top:4px}
+.nav-label{font-size:10px;color:#74819d;font-weight:700;letter-spacing:1.5px;padding:15px 12px 9px}
+.nav-btn{width:100%;border:0;background:transparent;color:#aeb9d0;padding:12px 13px;border-radius:9px;text-align:left;cursor:pointer;font-size:13px;margin:3px 0;display:flex;align-items:center;gap:12px}
+.nav-btn span{font-size:17px;width:20px;text-align:center}
+.nav-btn:hover,.nav-btn.active{background:#263452;color:white}
+.nav-btn.active{box-shadow:inset 3px 0 #8290ff}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #2a3650;padding:18px 10px 4px;color:#98a5bf;font-size:11px;line-height:1.7}
+.main{margin-left:250px;width:calc(100% - 250px);padding:28px 34px 45px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:27px;gap:15px}
+.eyebrow{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+h1{font-size:25px;margin:5px 0 0;letter-spacing:-.6px}
+.top-right{display:flex;align-items:center;gap:12px}
+.status{background:#e7f8f1;color:#13845f;padding:9px 13px;border-radius:30px;font-size:11px;font-weight:700}
+.avatar{width:38px;height:38px;border-radius:50%;background:#e8eaff;color:#5365e9;display:grid;place-items:center;font-weight:800}
+.page{display:none}
+.page.active{display:block}
+.welcome{background:linear-gradient(115deg,#4b60e9,#865cf1);border-radius:17px;color:white;padding:25px 28px;margin-bottom:23px;display:flex;justify-content:space-between;align-items:center;gap:15px;overflow:hidden}
+.welcome h2{font-size:21px;margin:0 0 8px}
+.welcome p{margin:0;color:#e3e6ff;font-size:13px}
+.welcome-mark{font-size:64px;opacity:.35}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.card{background:white;border:1px solid var(--border);border-radius:14px;padding:19px;box-shadow:0 3px 12px rgba(30,48,90,.025)}
+.metric-top{display:flex;justify-content:space-between;align-items:center}
+.metric-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:18px}
+.metric-icon.blue{background:#edf0ff}.metric-icon.purple{background:#f2edff}.metric-icon.green{background:#e8f8f1}.metric-icon.orange{background:#fff3e8}
+.metric-label{font-size:12px;color:var(--muted);margin-top:15px}
+.metric-value{font-size:24px;font-weight:750;margin-top:5px;letter-spacing:-.5px}
+.metric-note{font-size:11px;color:var(--muted);margin-top:6px}
+.section-title{font-size:15px;font-weight:750;margin:0 0 14px}
+.two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:17px;margin-bottom:20px}
+.activity{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #f0f2f7}
+.activity:last-child{border:0}
+.activity-icon{width:34px;height:34px;border-radius:10px;background:#f0f2ff;display:grid;place-items:center;flex-shrink:0}
+.activity strong{font-size:12px;display:block;margin:2px 0 4px}
+.activity small{font-size:11px;color:var(--muted)}
+.form-card{max-width:900px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:12px;font-weight:650;margin:12px 0 7px;color:#47536e}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid #dfe4ef;border-radius:9px;background:#fff;font:13px inherit;color:var(--text);outline:none}
+input:focus,select:focus,textarea:focus{border-color:#7785f7;box-shadow:0 0 0 3px #7785f71c}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+button.primary{border:0;background:linear-gradient(110deg,#5267f5,#805cf1);color:white;border-radius:9px;padding:12px 18px;font-size:12px;font-weight:700;cursor:pointer;margin-top:15px}
+button.primary:hover{filter:brightness(1.06)}
+button.secondary{border:1px solid #dfe4ef;background:white;color:#47536e;border-radius:9px;padding:10px 14px;cursor:pointer;font-size:12px}
+button:disabled{opacity:.6;cursor:wait}
+.result{background:#f7f8fc;border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:16px;min-height:45px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 Consolas,monospace;color:#35415d}
+.result:empty{display:none}
+.result-label{font-size:11px;font-weight:700;color:var(--muted);margin-top:16px}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700;background:#edf0ff;color:#5365dc}
+.info{font-size:12px;color:var(--muted);line-height:1.7}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.feature{padding:20px;background:white;border:1px solid var(--border);border-radius:13px}
+.feature-icon{font-size:23px;margin-bottom:13px}
+.feature h3{font-size:13px;margin:0 0 7px}
+.feature p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}
+.footer{text-align:center;color:#a0a9ba;font-size:10px;padding:30px 0 0}
+.menu-toggle{display:none}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}}
+@media(max-width:700px){
+.sidebar{width:220px;transform:translateX(-100%);transition:.25s}
+.sidebar.open{transform:translateX(0)}
+.main{margin-left:0;width:100%;padding:20px 15px}
+.menu-toggle{display:block;border:0;background:white;border-radius:8px;padding:9px 12px;font-size:18px}
+.topbar{align-items:flex-start}
+.top-right{gap:7px}.status{font-size:9px;padding:8px}
+h1{font-size:20px}
+.form-grid,.feature-grid{grid-template-columns:1fr}
+.welcome-mark{display:none}
+}
+.feature{cursor:pointer;transition:transform .2s,box-shadow .2s}.feature:hover{transform:translateY(-3px);box-shadow:0 5px 18px rgba(40,50,90,.12)}
+.activity[role="button"]{cursor:pointer}.activity[role="button"]:hover{background:#f5f6ff;border-radius:10px;padding-left:8px}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-icon">✦</div>
+    <div><strong>Enterprise AI</strong><small>INTELLIGENCE PLATFORM</small></div>
+  </div>
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav-btn active" data-page="dashboard"><span>▦</span> Overview</button>
+  <button class="nav-btn" data-page="customer"><span>◉</span> Customer Intelligence</button>
+  <button class="nav-btn" data-page="tickets"><span>◈</span> Ticket Intelligence</button>
+  <button class="nav-btn" data-page="documents"><span>▤</span> Document Analyzer</button>
+  <div class="nav-label">AI OPERATIONS</div>
+  <button class="nav-btn" data-page="assistant"><span>✧</span> Knowledge Assistant</button>
+  <button class="nav-btn" data-page="agent"><span>⌘</span> Operations Agent</button>
+  <button class="nav-btn" data-page="approvals"><span>✓</span> Approval Center</button>
+  <div class="sidebar-bottom">Enterprise AI Customer Intelligence<br>Local demonstration environment<br><span style="color:#7182aa">Version 1.0.0</span></div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+    <div><div class="eyebrow">Enterprise workspace / <span id="crumb">Overview</span></div><h1 id="pageTitle">Command Center</h1></div>
+  </div>
+  <div class="top-right"><span class="status" id="health">● Checking system</span><div class="avatar">AI</div></div>
+</header>
+
+<section class="page active" id="dashboard">
+  <div class="welcome">
+    <div><div class="eyebrow" style="color:#dce1ff">YOUR INTELLIGENCE HUB</div><h2>Welcome to your AI Command Center</h2><p>Turn customer data into smarter decisions and streamlined operations.</p></div>
+    <div class="welcome-mark">✦</div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="metric-top"><span class="metric-label" style="margin:0">Platform status</span><span class="metric-icon blue">⌁</span></div><div class="metric-value" id="statHealth">Checking</div><div class="metric-note">FastAPI service health</div></div>
+    <div class="card"><div class="metric-top"><span class="metric-label" style="margin:0">ML capabilities</span><span class="metric-icon purple">◈</span></div><div class="metric-value">4 modules</div><div class="metric-note">Churn, revenue, segments, tickets</div></div>
+    <div class="card"><div class="metric-top"><span class="metric-label" style="margin:0">Knowledge base</span><span class="metric-icon green">▤</span></div><div class="metric-value">52 docs</div><div class="metric-note">Indexed project corpus</div></div>
+    <div class="card"><div class="metric-top"><span class="metric-label" style="margin:0">Approval safety</span><span class="metric-icon orange">✓</span></div><div class="metric-value">Enabled</div><div class="metric-note">Human review for write actions</div></div>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3 class="section-title">Explore your AI platform</h3>
+      <div class="feature-grid" style="grid-template-columns:1fr 1fr">
+        <div class="feature" role="button" tabindex="0" onclick="navigateTo('customer')"><div class="feature-icon">📊</div><h3>Customer intelligence</h3><p>Estimate churn risk using customer attributes and trained models.</p></div>
+        <div class="feature" role="button" tabindex="0" onclick="navigateTo('tickets')"><div class="feature-icon">🎫</div><h3>Support automation</h3><p>Classify tickets and identify priority, sentiment and intent.</p></div>
+        <div class="feature" role="button" tabindex="0" onclick="navigateTo('assistant')"><div class="feature-icon">📚</div><h3>Knowledge retrieval</h3><p>Ask questions and retrieve information from indexed documents.</p></div>
+        <div class="feature" role="button" tabindex="0" onclick="navigateTo('agent')"><div class="feature-icon">🤖</div><h3>Operations agent</h3><p>Run business tasks with a human approval checkpoint.</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="section-title">System overview</h3>
+      <div class="activity" role="button" tabindex="0" onclick="navigateTo('dashboard')"><div class="activity-icon">⚡</div><div><strong>API service</strong><small id="apiActivity">Checking connection...</small></div></div>
+      <div class="activity" role="button" tabindex="0" onclick="navigateTo('dashboard')"><div class="activity-icon">🧠</div><div><strong>Machine learning</strong><small>Trained model artifacts available</small></div></div>
+      <div class="activity" role="button" tabindex="0" onclick="navigateTo('dashboard')"><div class="activity-icon">📖</div><div><strong>Knowledge retrieval</strong><small>TF-IDF and lexical retrieval baseline</small></div></div>
+      <div class="activity" role="button" tabindex="0" onclick="navigateTo('dashboard')"><div class="activity-icon">🛡️</div><div><strong>Approval protection</strong><small>Write/send actions pause for review</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="customer">
+  <div class="card form-card">
+    <h3 class="section-title">Customer churn prediction <span class="pill">MACHINE LEARNING</span></h3>
+    <p class="info">Enter customer details to estimate churn risk using the trained churn model.</p>
+    <div class="form-grid">
+      <div><label>Tenure (months)</label><input id="tenure" type="number" min="0" value="3"></div>
+      <div><label>Monthly spend</label><input id="spend" type="number" min="0" value="45"></div>
+      <div><label>Support tickets</label><input id="supportTicketCount" type="number" min="0" value="4"></div>
+      <div><label>Contract type</label><select id="contract"><option value="month-to-month">Month-to-month</option><option value="annual">Annual</option><option value="two-year">Two-year</option></select></div>
+    </div>
+    <button class="primary" id="churnBtn" onclick="predictChurn()">✦ Predict customer churn</button>
+    <div class="result" id="churnResult"></div>
+  </div>
+</section>
+
+<section class="page" id="tickets">
+  <div class="card form-card">
+    <h3 class="section-title">Support ticket intelligence <span class="pill">NLP CLASSIFICATION</span></h3>
+    <p class="info">Classify a support message and identify its category, priority, sentiment and intent.</p>
+    <label>Customer support message</label>
+    <textarea id="ticketText" placeholder="Example: I was charged twice this month and need a refund."></textarea>
+    <button class="primary" onclick="sendApi('/predict/ticket',{text:getFieldValue('ticketText')},'ticketResult')">✦ Analyze support ticket</button>
+    <div class="result" id="ticketResult"></div>
+  </div>
+</section>
+
+<section class="page" id="documents">
+  <div class="card form-card">
+    <h3 class="section-title">Document analyzer <span class="pill">AI DOCUMENT INTELLIGENCE</span></h3>
+    <p class="info">Extract skills, experience, entities and key information from pasted text or uploaded PDF, DOCX and TXT documents. Uses local Llama 3.2 structured analysis with spaCy entity extraction when available.</p>
+    <label>Document type</label>
+    <select id="docType"><option value="resume">Resume</option><option value="general">General document</option></select>
+    <label>Document text</label>
+    <textarea id="docText" placeholder="Paste resume or document content here..."></textarea>
+    <label>Or upload a document (PDF, DOCX or TXT; maximum 5 MB)</label>
+    <input type="file" id="docFile" accept=".pdf,.docx,.txt">
+    <button class="primary" onclick="uploadDocument()">Upload &amp; Analyze</button>
+    <button class="primary" onclick="sendApi('/analyze/document',{text:getFieldValue('docText'),document_type:getFieldValue('docType')},'docResult')">✦ Analyze document</button>
+    <div class="result" id="docResult"></div>
+  </div>
+</section>
+
+<section class="page" id="assistant">
+  <div class="card form-card">
+    <h3 class="section-title">Enterprise knowledge assistant <span class="pill">RAG</span></h3>
+    <p class="info">Ask questions about company policies, procedures and indexed knowledge-base documents. Retrieved sources are shown with the answer.</p>
+    <label>Your question</label>
+    <textarea id="question" placeholder="What is the domestic travel booking policy?"></textarea>
+    <button class="primary" onclick="sendChat()">✦ Ask knowledge assistant</button>
+    <div class="result" id="chatResult"></div>
+  </div>
+</section>
+
+<section class="page" id="agent">
+  <div class="card form-card">
+    <h3 class="section-title">Business operations agent <span class="pill">HUMAN-IN-THE-LOOP</span></h3>
+    <p class="info">Ask the agent to retrieve business information or request an action. Write/send operations are paused for human review. External email or CRM actions are not executed in this demo.</p>
+    <label>What should the agent do?</label>
+    <textarea id="agentText" placeholder="Show me total sales revenue"></textarea>
+    <button class="primary" onclick="runAgent()">✦ Run operations agent</button>
+    <div class="result" id="agentResult"></div>
+    <div id="agentActions"></div>
+  </div>
+</section>
+
+<section class="page" id="approvals">
+  <div class="card form-card">
+    <h3 class="section-title">Human approval center <span class="pill">CONTROL & GOVERNANCE</span></h3>
+    <p class="info">When the agent pauses a write/send action, it returns an action ID. Paste that ID here to approve or reject the mock operation.</p>
+    <label>Pending action ID</label>
+    <input id="approvalId" placeholder="Paste action ID returned by the agent">
+    <label>Reviewer</label>
+    <input id="reviewer" value="web-reviewer">
+    <button class="primary" onclick="resolveAction('approve')">✓ Approve action</button>
+    <button class="secondary" onclick="resolveAction('reject')">Reject action</button>
+    <div class="result" id="approvalResult"></div>
+    <p class="info">Demo note: Approval updates the approval record only. No external write or email is performed.</p>
+  </div>
+</section>
+
+<div class="footer">Enterprise AI Customer Intelligence & Operations Platform · Local demo environment</div>
+</main>
+</div>
+
+<script>
+const API_KEY = 'local-dev-key';
+const titles = {
+ dashboard:'Command Center',
+ customer:'Customer Intelligence',
+ tickets:'Ticket Intelligence',
+ documents:'Document Analyzer',
+ assistant:'Knowledge Assistant',
+ agent:'Operations Agent',
+ approvals:'Approval Center'
+};
+
+function getFieldValue(id){return document.getElementById(id).value}
+function showResult(id,data){
+ const el=document.getElementById(id);
+ el.textContent=typeof data==='string'?data:JSON.stringify(data,null,2);
+}
+function setBusy(button,flag){
+ if(!button)return;
+ button.disabled=flag;
+}
+async function request(path,data){
+ const response=await fetch(path,{
+  method:'POST',
+  headers:{'Content-Type':'application/json','x-api-key':API_KEY},
+  body:JSON.stringify(data)
+ });
+ const result=await response.json().catch(()=>({detail:'Server returned an unreadable response'}));
+ if(!response.ok)throw new Error(result.detail||('HTTP '+response.status));
+ return result;
+}
+async function uploadDocument(){
+ const file=document.getElementById('docFile').files[0];
+ if(!file){showResult('docResult','Please select a file first.');return}
+ if(file.size>5*1024*1024){showResult('docResult','File size must not exceed 5 MB.');return}
+ showResult('docResult','Uploading and analyzing...');
+ try{
+  const form=new FormData();
+  form.append('file',file);
+  form.append('document_type',getFieldValue('docType'));
+  const response=await fetch('/analyze/document/upload',{method:'POST',headers:{'x-api-key':API_KEY},body:form});
+  const result=await response.json().catch(()=>({detail:'Unreadable server response'}));
+  if(!response.ok)throw new Error(result.detail||('HTTP '+response.status));
+  showResult('docResult',result);
+ }catch(error){showResult('docResult','Upload failed: '+error.message)}
+}
+async function sendApi(path,data,target){
+ if(!data.text && !data.query){showResult(target,'Please enter some text first.');return}
+ showResult(target,'Processing request...');
+ try{
+  const result=await request(path,data);
+  showResult(target,result);
+ }catch(error){showResult(target,'Request failed: '+error.message)}
+}
+async function sendChat(){
+ const query=getFieldValue('question').trim();
+ if(!query){showResult('chatResult','Please enter a question first.');return}
+ showResult('chatResult','Searching the knowledge base...');
+ try{
+  const response=await fetch('/chat',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','x-api-key':API_KEY},
+   body:JSON.stringify({query,session_id:'web-demo'})
+  });
+  if(!response.ok){
+   const errorText=await response.text();
+   throw new Error(errorText||('HTTP '+response.status));
+  }
+  const reader=response.body.getReader();
+  const decoder=new TextDecoder();
+  let result='';
+  while(true){
+   const chunk=await reader.read();
+   if(chunk.done)break;
+   result+=decoder.decode(chunk.value,{stream:true});
+   showResult('chatResult',result);
+  }
+  result+=decoder.decode();
+  showResult('chatResult',result||'The assistant returned an empty response.');
+ }catch(error){
+  showResult('chatResult','Chat request failed: '+error.message);
+ }
+}
+async function predictChurn(){
+ const data={
+  tenure_months:Number(getFieldValue('tenure')),
+  monthly_spend:Number(getFieldValue('spend')),
+  support_tickets:Number(getFieldValue('supportTicketCount')),
+  contract:getFieldValue('contract')
+ };
+ showResult('churnResult','Calculating churn prediction...');
+ try{
+  const result=await request('/predict/churn',data);
+  showResult('churnResult',result);
+ }catch(error){showResult('churnResult','Prediction failed: '+error.message)}
+}
+async function runAgent(){
+ const message=getFieldValue('agentText').trim();
+ if(!message){showResult('agentResult','Enter an instruction for the agent.');return}
+ showResult('agentResult','Agent is processing your request...');
+ document.getElementById('agentActions').innerHTML='';
+ try{
+  const result=await request('/agent/run',{message,user_id:'web-demo'});
+  showResult('agentResult',result);
+  if(result.action_id){
+   document.getElementById('approvalId').value=result.action_id;
+   document.getElementById('agentActions').innerHTML='<p class="info">Action paused for human approval. Its ID has been copied into the Approval Center field.</p><button class="primary" onclick="navigateTo(\'approvals\')">Review this action →</button>';
+  }
+ }catch(error){showResult('agentResult','Agent failed: '+error.message)}
+}
+async function resolveAction(decision){
+ const id=getFieldValue('approvalId').trim();
+ if(!id){showResult('approvalResult','Enter a pending action ID first.');return}
+ showResult('approvalResult','Submitting decision...');
+ try{
+  const result=await request('/agent/approve/'+encodeURIComponent(id),{
+   decision,
+   reviewer:getFieldValue('reviewer')||'web-reviewer'
+  });
+  showResult('approvalResult',result);
+ }catch(error){showResult('approvalResult','Approval request failed: '+error.message)}
+}
+function navigateTo(page){
+ const target = document.getElementById(page);
+ if(!target){
+   console.error('Page not found:', page);
+   return;
+ }
+ document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+ document.querySelectorAll('.nav-btn').forEach(b => {
+   b.classList.toggle('active', b.dataset.page === page);
+ });
+ target.classList.add('active');
+ document.getElementById('pageTitle').textContent = titles[page] || 'Dashboard';
+ document.getElementById('crumb').textContent = titles[page] || 'Dashboard';
+ document.getElementById('sidebar').classList.remove('open');
+ window.scrollTo(0,0);
+}
+document.querySelectorAll('.nav-btn').forEach(btn=>{
+ btn.addEventListener('click',()=>navigateTo(btn.dataset.page));
+});
+async function checkHealth(){
+ try{
+  const response=await fetch('/health');
+  if(!response.ok)throw new Error('Service unavailable');
+  const data=await response.json();
+  document.getElementById('health').textContent='● System online';
+  document.getElementById('statHealth').textContent='Online';
+  document.getElementById('apiActivity').textContent=data.service+' is responding';
+ }catch(error){
+  document.getElementById('health').textContent='● Offline';
+  document.getElementById('statHealth').textContent='Offline';
+  document.getElementById('apiActivity').textContent='Could not connect to API';
+ }
+}
+checkHealth();
+</script>
+</body>
+</html>
+
+
+
+
+
+

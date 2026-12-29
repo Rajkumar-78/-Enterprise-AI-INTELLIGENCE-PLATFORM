@@ -1,0 +1,47 @@
+ticket_id,text,category,priority
+TK001,Cannot login to account,technical,high
+TK002,Charged twice for subscription,billing,high
+TK003,Need to change address,account,normal
+TK004,Delivery is late,delivery,normal
+TK005,Please refund payment,billing,high
+TK006,Dashboard crashes,technical,high
+SYN001,Cannot reset my password,account,high
+SYN002,My account is locked,account,high
+SYN003,Update my registered phone number,account,normal
+SYN004,I cannot access my profile,account,high
+SYN005,Please update my email address,account,normal
+SYN006,How do I close my account,account,normal
+SYN007,My profile information is incorrect,account,normal
+SYN008,Unable to verify my account,account,high
+SYN009,Payment was deducted two times,billing,high
+SYN010,I need an invoice for my purchase,billing,normal
+SYN011,Subscription renewal charged incorrectly,billing,high
+SYN012,Refund has not arrived yet,billing,high
+SYN013,My credit card payment failed,billing,high
+SYN014,Please explain this extra charge,billing,normal
+SYN015,I was billed after cancellation,billing,high
+SYN016,The invoice amount is incorrect,billing,normal
+SYN017,Application freezes when I open reports,technical,high
+SYN018,Website displays an error message,technical,high
+SYN019,Search feature is not working,technical,normal
+SYN020,Unable to upload my document,technical,normal
+SYN021,The application is very slow,technical,normal
+SYN022,I receive an error during login,technical,high
+SYN023,Export function crashes unexpectedly,technical,high
+SYN024,Notifications are not appearing,technical,normal
+SYN025,My package has not been delivered,delivery,normal
+SYN026,Tracking information is not updating,delivery,normal
+SYN027,Received the wrong product,delivery,high
+SYN028,Package arrived damaged,delivery,high
+SYN029,Courier did not contact me,delivery,normal
+SYN030,Delivery address was not followed,delivery,high
+SYN031,Order is still showing as processing,delivery,normal
+SYN032,I received only part of my order,delivery,high
+SYN033,Please change my account username,account,normal
+SYN034,Two-factor verification is failing,account,high
+SYN035,I cannot update my profile details,account,normal
+SYN036,I need help recovering my account,account,high
+SYN037,Unexpected tax added to my bill,billing,normal
+SYN038,My refund request was rejected,billing,high
+SYN039,Subscription payment is pending,billing,normal
+SYN040,I cannot download my receipt,billing,normal

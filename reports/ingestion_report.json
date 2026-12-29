@@ -1,0 +1,45 @@
+[
+  {
+    "source": "data/raw/customers.csv",
+    "rows": 150,
+    "columns": [
+      "customer_id",
+      "tenure_months",
+      "monthly_spend",
+      "support_tickets",
+      "contract",
+      "segment",
+      "churn"
+    ]
+  },
+  {
+    "source": "data/raw/sales.csv",
+    "rows": 450,
+    "columns": [
+      "transaction_id",
+      "customer_id",
+      "month",
+      "region",
+      "revenue"
+    ]
+  },
+  {
+    "source": "data/raw/support_tickets.csv",
+    "rows": 6,
+    "columns": [
+      "ticket_id",
+      "text",
+      "category",
+      "priority"
+    ]
+  },
+  {
+    "source": "data/raw/employees.json",
+    "rows": 5,
+    "columns": [
+      "employee_id",
+      "department",
+      "tenure_years"
+    ]
+  }
+]

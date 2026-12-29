@@ -1,0 +1,31 @@
+{
+  "historical_monthly_revenue": [
+    {
+      "month": "2026-01",
+      "revenue": 60574.22
+    },
+    {
+      "month": "2026-02",
+      "revenue": 57025.88
+    },
+    {
+      "month": "2026-03",
+      "revenue": 66604.99
+    },
+    {
+      "month": "2026-04",
+      "revenue": 63805.56
+    },
+    {
+      "month": "2026-05",
+      "revenue": 60439.93
+    },
+    {
+      "month": "2026-06",
+      "revenue": 50748.86
+    }
+  ],
+  "next_month": "2026-07",
+  "exploratory_trend_forecast": 55698.17,
+  "warning": "Exploratory linear trend only; six months of data is insufficient for a reliable seasonal forecast."
+}

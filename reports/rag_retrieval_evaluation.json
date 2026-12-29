@@ -1,0 +1,403 @@
+{
+  "dataset_size": 30,
+  "retrieval_method": "Ollama dense embeddings + BM25 + RRF",
+  "hit_rate_at_5": 1.0,
+  "mrr_at_5": 0.9666666666666667,
+  "results": [
+    {
+      "question": "What travel class should employees book for domestic trips?",
+      "expected_source": "travel_policy",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_01_travel_policy.txt",
+        "policy_10_expense_policy.txt",
+        "policy_04_data_privacy_policy.txt",
+        "vendor_onboarding_guide.docx",
+        "procurement_approval_matrix.json"
+      ]
+    },
+    {
+      "question": "Who must approve international employee travel?",
+      "expected_source": "travel_policy",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_01_travel_policy.txt",
+        "policy_10_expense_policy.txt",
+        "vendor_onboarding_guide.docx",
+        "policy_04_data_privacy_policy.txt",
+        "policy_06_crm_update_procedure.txt"
+      ]
+    },
+    {
+      "question": "How many business days are allowed for submitting travel receipts?",
+      "expected_source": "travel_policy",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_01_travel_policy.txt",
+        "policy_10_expense_policy.txt",
+        "policy_02_sales_report_guide.txt",
+        "policy_04_data_privacy_policy.txt",
+        "policy_03_customer_support_sla.txt"
+      ]
+    },
+    {
+      "question": "Which source is used to prepare monthly sales reports?",
+      "expected_source": "sales_report_guide",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_02_sales_report_guide.txt",
+        "procurement_approval_matrix.json",
+        "policy_05_refund_policy.txt",
+        "policy_01_travel_policy.txt",
+        "policy_04_data_privacy_policy.txt"
+      ]
+    },
+    {
+      "question": "Which dimensions are used to group revenue in monthly reports?",
+      "expected_source": "sales_report_guide",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_02_sales_report_guide.txt",
+        "procurement_approval_matrix.json",
+        "policy_04_data_privacy_policy.txt",
+        "data_retention_schedule.csv",
+        "business_continuity_runbook.pdf"
+      ]
+    },
+    {
+      "question": "Who validates sales report totals before publication?",
+      "expected_source": "sales_report_guide",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_02_sales_report_guide.txt",
+        "vendor_onboarding_guide.docx",
+        "policy_05_refund_policy.txt",
+        "policy_06_crm_update_procedure.txt",
+        "policy_04_data_privacy_policy.txt"
+      ]
+    },
+    {
+      "question": "What is the initial response deadline for a priority one incident?",
+      "expected_source": "customer_support_sla",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_03_customer_support_sla.txt",
+        "policy_09_incident_response.txt",
+        "business_continuity_runbook.pdf",
+        "policy_01_travel_policy.txt",
+        "policy_10_expense_policy.txt"
+      ]
+    },
+    {
+      "question": "When should normal priority tickets receive an initial response?",
+      "expected_source": "customer_support_sla",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_03_customer_support_sla.txt",
+        "policy_01_travel_policy.txt",
+        "policy_09_incident_response.txt",
+        "business_continuity_runbook.pdf",
+        "policy_05_refund_policy.txt"
+      ]
+    },
+    {
+      "question": "How quickly must security incidents be escalated?",
+      "expected_source": "customer_support_sla",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_03_customer_support_sla.txt",
+        "policy_09_incident_response.txt",
+        "policy_04_data_privacy_policy.txt",
+        "business_continuity_runbook.pdf",
+        "policy_08_information_security_standard.txt"
+      ]
+    },
+    {
+      "question": "When may employees access customer personal data?",
+      "expected_source": "data_privacy_policy",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_04_data_privacy_policy.txt",
+        "policy_01_travel_policy.txt",
+        "policy_06_crm_update_procedure.txt",
+        "vendor_onboarding_guide.docx",
+        "policy_08_information_security_standard.txt"
+      ]
+    },
+    {
+      "question": "Can employees share customer personal data in public channels?",
+      "expected_source": "data_privacy_policy",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_04_data_privacy_policy.txt",
+        "policy_06_crm_update_procedure.txt",
+        "policy_08_information_security_standard.txt",
+        "policy_01_travel_policy.txt",
+        "business_continuity_runbook.pdf"
+      ]
+    },
+    {
+      "question": "Who should receive reports of suspected customer data exposure?",
+      "expected_source": "data_privacy_policy",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_04_data_privacy_policy.txt",
+        "policy_03_customer_support_sla.txt",
+        "business_continuity_runbook.pdf",
+        "policy_02_sales_report_guide.txt",
+        "policy_06_crm_update_procedure.txt"
+      ]
+    },
+    {
+      "question": "What information must a refund request contain?",
+      "expected_source": "refund_policy",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_05_refund_policy.txt",
+        "business_continuity_runbook.pdf",
+        "policy_02_sales_report_guide.txt",
+        "procurement_approval_matrix.json",
+        "policy_10_expense_policy.txt"
+      ]
+    },
+    {
+      "question": "Which team verifies payment status for refund requests?",
+      "expected_source": "refund_policy",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_05_refund_policy.txt",
+        "business_continuity_runbook.pdf",
+        "policy_02_sales_report_guide.txt",
+        "procurement_approval_matrix.json",
+        "vendor_onboarding_guide.docx"
+      ]
+    },
+    {
+      "question": "Who reviews refunds that exceed the local approval threshold?",
+      "expected_source": "refund_policy",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_05_refund_policy.txt",
+        "procurement_approval_matrix.json",
+        "policy_02_sales_report_guide.txt",
+        "policy_10_expense_policy.txt",
+        "vendor_onboarding_guide.docx"
+      ]
+    },
+    {
+      "question": "What must be true of customer record changes in the CRM?",
+      "expected_source": "crm_update_procedure",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_06_crm_update_procedure.txt",
+        "business_continuity_runbook.pdf",
+        "policy_04_data_privacy_policy.txt",
+        "data_retention_schedule.csv",
+        "policy_09_incident_response.txt"
+      ]
+    },
+    {
+      "question": "What should employees verify before updating a customer record?",
+      "expected_source": "crm_update_procedure",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_06_crm_update_procedure.txt",
+        "policy_01_travel_policy.txt",
+        "vendor_onboarding_guide.docx",
+        "business_continuity_runbook.pdf",
+        "data_retention_schedule.csv"
+      ]
+    },
+    {
+      "question": "Who must approve material customer account changes?",
+      "expected_source": "crm_update_procedure",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_06_crm_update_procedure.txt",
+        "policy_04_data_privacy_policy.txt",
+        "policy_05_refund_policy.txt",
+        "policy_10_expense_policy.txt",
+        "vendor_onboarding_guide.docx"
+      ]
+    },
+    {
+      "question": "What qualities should candidate evaluations follow?",
+      "expected_source": "hiring_evaluation_guidance",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_07_hiring_evaluation_guidance.txt",
+        "vendor_onboarding_guide.docx",
+        "policy_01_travel_policy.txt",
+        "business_continuity_runbook.pdf",
+        "procurement_approval_matrix.json"
+      ]
+    },
+    {
+      "question": "Who must review candidate evaluations?",
+      "expected_source": "hiring_evaluation_guidance",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_07_hiring_evaluation_guidance.txt",
+        "vendor_onboarding_guide.docx",
+        "policy_05_refund_policy.txt",
+        "business_continuity_runbook.pdf",
+        "procurement_approval_matrix.json"
+      ]
+    },
+    {
+      "question": "Can an automated system make the final hiring decision or infer protected characteristics?",
+      "expected_source": "hiring_evaluation_guidance",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_07_hiring_evaluation_guidance.txt",
+        "vendor_onboarding_guide.docx",
+        "policy_08_information_security_standard.txt",
+        "policy_04_data_privacy_policy.txt",
+        "policy_03_customer_support_sla.txt"
+      ]
+    },
+    {
+      "question": "Which authentication method does the information security standard require?",
+      "expected_source": "information_security_standard",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_08_information_security_standard.txt",
+        "policy_04_data_privacy_policy.txt",
+        "policy_03_customer_support_sla.txt",
+        "policy_09_incident_response.txt",
+        "business_continuity_runbook.pdf"
+      ]
+    },
+    {
+      "question": "Should employees share passwords or API keys?",
+      "expected_source": "information_security_standard",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_08_information_security_standard.txt",
+        "policy_01_travel_policy.txt",
+        "policy_04_data_privacy_policy.txt",
+        "policy_07_hiring_evaluation_guidance.txt",
+        "vendor_onboarding_guide.docx"
+      ]
+    },
+    {
+      "question": "Where should suspicious links and unexpected access requests be reported?",
+      "expected_source": "information_security_standard",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_08_information_security_standard.txt",
+        "vendor_onboarding_guide.docx",
+        "business_continuity_runbook.pdf",
+        "policy_04_data_privacy_policy.txt",
+        "policy_05_refund_policy.txt"
+      ]
+    },
+    {
+      "question": "Which details should be recorded when an incident occurs?",
+      "expected_source": "incident_response",
+      "hit_at_5": true,
+      "rank": 2,
+      "retrieved": [
+        "business_continuity_runbook.pdf",
+        "policy_09_incident_response.txt",
+        "policy_04_data_privacy_policy.txt",
+        "policy_03_customer_support_sla.txt",
+        "vendor_onboarding_guide.docx"
+      ]
+    },
+    {
+      "question": "What should employees do with relevant logs during incident response?",
+      "expected_source": "incident_response",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_09_incident_response.txt",
+        "business_continuity_runbook.pdf",
+        "policy_03_customer_support_sla.txt",
+        "policy_01_travel_policy.txt",
+        "policy_04_data_privacy_policy.txt"
+      ]
+    },
+    {
+      "question": "Who should be notified about high-severity incidents?",
+      "expected_source": "incident_response",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_09_incident_response.txt",
+        "policy_03_customer_support_sla.txt",
+        "business_continuity_runbook.pdf",
+        "policy_04_data_privacy_policy.txt",
+        "policy_01_travel_policy.txt"
+      ]
+    },
+    {
+      "question": "What documentation must employees submit for expenses?",
+      "expected_source": "expense_policy",
+      "hit_at_5": true,
+      "rank": 2,
+      "retrieved": [
+        "policy_01_travel_policy.txt",
+        "policy_10_expense_policy.txt",
+        "vendor_onboarding_guide.docx",
+        "policy_04_data_privacy_policy.txt",
+        "policy_06_crm_update_procedure.txt"
+      ]
+    },
+    {
+      "question": "What must expenses comply with regarding approvals?",
+      "expected_source": "expense_policy",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_10_expense_policy.txt",
+        "vendor_onboarding_guide.docx",
+        "policy_05_refund_policy.txt",
+        "policy_06_crm_update_procedure.txt",
+        "procurement_approval_matrix.json"
+      ]
+    },
+    {
+      "question": "Which other policy must employees follow when submitting expenses?",
+      "expected_source": "expense_policy",
+      "hit_at_5": true,
+      "rank": 1,
+      "retrieved": [
+        "policy_10_expense_policy.txt",
+        "policy_01_travel_policy.txt",
+        "vendor_onboarding_guide.docx",
+        "policy_05_refund_policy.txt",
+        "policy_04_data_privacy_policy.txt"
+      ]
+    }
+  ],
+  "ragas": {
+    "status": "not_run",
+    "reason": "RAGAS faithfulness requires a configured evaluator LLM and reference answers; no score is fabricated.",
+    "target_faithfulness": 0.85
+  }
+}

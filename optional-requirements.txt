@@ -1,0 +1,8 @@
+# Install only when running the corresponding advanced experiments.
+torch>=2.2
+transformers>=4.45
+datasets>=3.0
+gensim>=4.3
+sentence-transformers>=3.0
+ragas>=0.2
+tiktoken>=0.7

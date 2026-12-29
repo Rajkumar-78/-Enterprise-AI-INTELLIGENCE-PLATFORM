@@ -1,0 +1,81 @@
+{
+  "target": "Observed transaction revenue from data/raw/sales.csv",
+  "feature_columns": [
+    "tenure_months",
+    "monthly_spend",
+    "support_tickets",
+    "month_index",
+    "contract",
+    "segment",
+    "region"
+  ],
+  "split": "Chronological: earlier months train, latest month test",
+  "train_months": [
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05"
+  ],
+  "test_month": "2026-06",
+  "best_model": "ridge",
+  "models": {
+    "linear_regression": {
+      "mae": 381.61653291934425,
+      "rmse": 448.6756353160924,
+      "r2": -0.08685293176833553,
+      "test_month": "2026-06",
+      "train_transactions": 389,
+      "test_transactions": 61
+    },
+    "ridge": {
+      "mae": 381.3783671967294,
+      "rmse": 448.4657874435461,
+      "r2": -0.08583651624708577,
+      "test_month": "2026-06",
+      "train_transactions": 389,
+      "test_transactions": 61
+    },
+    "lasso": {
+      "mae": 381.4455682464562,
+      "rmse": 448.54154650778133,
+      "r2": -0.08620340669411264,
+      "test_month": "2026-06",
+      "train_transactions": 389,
+      "test_transactions": 61
+    },
+    "random_forest": {
+      "mae": 383.38199175622736,
+      "rmse": 462.236685883671,
+      "r2": -0.15354523562923328,
+      "test_month": "2026-06",
+      "train_transactions": 389,
+      "test_transactions": 61
+    },
+    "xgboost": {
+      "mae": 384.0144348144531,
+      "rmse": 461.85786504075037,
+      "r2": -0.15165531635284424,
+      "test_month": "2026-06",
+      "train_transactions": 389,
+      "test_transactions": 61
+    }
+  },
+  "data_quality": {
+    "transactions": 450,
+    "customer_match_rate": 1.0,
+    "missing_target_rows_removed": 0
+  },
+  "limitations": [
+    "The dataset contains only six months of history.",
+    "The latest month is a holdout, not an independent future period.",
+    "Results describe this supplied dataset and may not generalize."
+  ],
+  "baseline_global_mean": {
+    "mae": 365.1760588309663,
+    "rmse": 432.1399943031321,
+    "r2": -0.008218662391087372,
+    "description": "Predicts the mean revenue of all earlier training transactions."
+  },
+  "assessment_note": "The best tested regression model is Ridge, but its negative R2 indicates that it does not outperform the global mean baseline on the latest-month holdout. Available customer features show very weak linear correlation with transaction revenue. The model is retained for demonstration, not claimed as a reliable production forecast."
+}

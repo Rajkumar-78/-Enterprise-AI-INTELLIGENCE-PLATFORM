@@ -1,0 +1,27 @@
+[
+  {
+    "employee_id": "E001",
+    "department": "Sales",
+    "tenure_years": 2
+  },
+  {
+    "employee_id": "E002",
+    "department": "Support",
+    "tenure_years": 3
+  },
+  {
+    "employee_id": "E003",
+    "department": "Finance",
+    "tenure_years": 4
+  },
+  {
+    "employee_id": "E004",
+    "department": "HR",
+    "tenure_years": 5
+  },
+  {
+    "employee_id": "E005",
+    "department": "IT",
+    "tenure_years": 6
+  }
+]

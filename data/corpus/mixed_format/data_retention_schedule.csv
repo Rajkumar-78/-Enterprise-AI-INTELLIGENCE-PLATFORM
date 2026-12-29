@@ -1,0 +1,4 @@
+record_type,retention_period,disposal_method
+support_ticket,24 months,secure deletion
+financial_record,7 years,approved archive and secure deletion
+access_log,12 months,secure deletion

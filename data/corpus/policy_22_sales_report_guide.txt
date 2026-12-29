@@ -1,0 +1,1 @@
+Sales Report Guide\n\nMonthly sales reports are prepared from the transaction ledger. Revenue is grouped by month, region and customer segment. Finance validates totals before publication.\n\nDocument ID: DOC-022. Version: 1.0. Effective date: 2026-01-01.\n

@@ -1,0 +1,7 @@
+ticket_id,text,category,priority
+TK001,Cannot login to account,technical,high
+TK002,Charged twice for subscription,billing,high
+TK003,Need to change address,account,normal
+TK004,Delivery is late,delivery,normal
+TK005,Please refund payment,billing,high
+TK006,Dashboard crashes,technical,high

@@ -1,0 +1,760 @@
+{
+  "evaluation_type": "local_llm_judge_faithfulness",
+  "evaluator_model": "llama3.2",
+  "answer_model": "llama3.2",
+  "dataset_size": 30,
+  "evaluated": 30,
+  "failed": 0,
+  "scored_answers": 23,
+  "abstentions": 7,
+  "abstention_rate": 0.23333333333333334,
+  "average_faithfulness": 0.9945652173913043,
+  "target_faithfulness": 0.85,
+  "target_met": true,
+  "score_note": "Local LLM-judge estimate on non-abstained answers; not an official RAGAS metric.",
+  "results": [
+    {
+      "question": "What travel class should employees book for domestic trips?",
+      "answer": "Economy class for domestic travel [policy_01_travel_policy.txt, page/chunk 1].",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "Employees should book economy class for domestic travel.",
+          "supported": true,
+          "evidence": "Employees should book economy class for domestic travel.",
+          "reason": null
+        }
+      ],
+      "sources": [
+        "policy_01_travel_policy.txt",
+        "policy_10_expense_policy.txt",
+        "policy_04_data_privacy_policy.txt",
+        "vendor_onboarding_guide.docx",
+        "procurement_approval_matrix.json"
+      ]
+    },
+    {
+      "question": "Who must approve international employee travel?",
+      "answer": "Manager approval is required for international travel [policy_01_travel_policy.txt, page/chunk 1].",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "Manager approval is required for international travel",
+          "supported": true,
+          "evidence": "Manager approval is required for international travel",
+          "reason": null
+        }
+      ],
+      "sources": [
+        "policy_01_travel_policy.txt",
+        "policy_10_expense_policy.txt",
+        "vendor_onboarding_guide.docx",
+        "policy_04_data_privacy_policy.txt",
+        "policy_06_crm_update_procedure.txt"
+      ]
+    },
+    {
+      "question": "How many business days are allowed for submitting travel receipts?",
+      "answer": "10 business days [policy_01_travel_policy.txt, page/chunk 1].",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "Submit receipts within ten business days.",
+          "supported": true,
+          "evidence": "Submit receipts within ten business days.",
+          "reason": "Direct statement in policy_01_travel_policy.txt"
+        }
+      ],
+      "sources": [
+        "policy_01_travel_policy.txt",
+        "policy_10_expense_policy.txt",
+        "policy_02_sales_report_guide.txt",
+        "policy_04_data_privacy_policy.txt",
+        "policy_03_customer_support_sla.txt"
+      ]
+    },
+    {
+      "question": "Which source is used to prepare monthly sales reports?",
+      "answer": "The source used to prepare monthly sales reports is the transaction ledger [n][policy_02_sales_report_guide.txt, page/chunk 1].",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "The source used to prepare monthly sales reports is the transaction ledger",
+          "supported": true,
+          "evidence": "Monthly sales reports are prepared from the transaction ledger.",
+          "reason": null
+        }
+      ],
+      "sources": [
+        "policy_02_sales_report_guide.txt",
+        "procurement_approval_matrix.json",
+        "policy_05_refund_policy.txt",
+        "policy_01_travel_policy.txt",
+        "policy_04_data_privacy_policy.txt"
+      ]
+    },
+    {
+      "question": "Which dimensions are used to group revenue in monthly reports?",
+      "answer": "I do not have enough information in the indexed documents to answer that.",
+      "generation_method": "local_ollama_grounded",
+      "abstained": true,
+      "evaluation_status": "abstained",
+      "faithfulness_score": null,
+      "supported_claims": 0,
+      "total_claims": 0,
+      "claims": [],
+      "sources": [
+        "policy_02_sales_report_guide.txt",
+        "procurement_approval_matrix.json",
+        "policy_04_data_privacy_policy.txt",
+        "data_retention_schedule.csv",
+        "business_continuity_runbook.pdf"
+      ]
+    },
+    {
+      "question": "Who validates sales report totals before publication?",
+      "answer": "Finance validates sales report totals before publication [n] [policy_02_sales_report_guide.txt, page/chunk 1].",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "Finance validates sales report totals before publication",
+          "supported": true,
+          "evidence": "Finance validates totals before publication.",
+          "reason": "The context directly supports this claim."
+        }
+      ],
+      "sources": [
+        "policy_02_sales_report_guide.txt",
+        "vendor_onboarding_guide.docx",
+        "policy_05_refund_policy.txt",
+        "policy_06_crm_update_procedure.txt",
+        "policy_04_data_privacy_policy.txt"
+      ]
+    },
+    {
+      "question": "What is the initial response deadline for a priority one incident?",
+      "answer": "The initial response deadline for a priority one incident is within one hour [policy_03_customer_support_sla.txt, page/chunk 1].",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "The initial response deadline for a priority one incident is within one hour",
+          "supported": true,
+          "evidence": "Priority one incidents require an initial response within one hour.",
+          "reason": null
+        }
+      ],
+      "sources": [
+        "policy_03_customer_support_sla.txt",
+        "policy_09_incident_response.txt",
+        "business_continuity_runbook.pdf",
+        "policy_01_travel_policy.txt",
+        "policy_10_expense_policy.txt"
+      ]
+    },
+    {
+      "question": "When should normal priority tickets receive an initial response?",
+      "answer": "Normal priority tickets receive a response within one business day [n1].",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "Normal priority tickets receive a response within one business day",
+          "supported": true,
+          "evidence": "Normal priority tickets receive a response within one business day.",
+          "reason": "Policy_03_customer_support_sla.txt, line 3"
+        }
+      ],
+      "sources": [
+        "policy_03_customer_support_sla.txt",
+        "policy_01_travel_policy.txt",
+        "policy_09_incident_response.txt",
+        "business_continuity_runbook.pdf",
+        "policy_05_refund_policy.txt"
+      ]
+    },
+    {
+      "question": "How quickly must security incidents be escalated?",
+      "answer": "Escalate security incidents immediately [policy_03_customer_support_sla.txt, page/chunk 1].",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "Security incidents must be escalated immediately",
+          "supported": true,
+          "evidence": "Escalate security incidents immediately.",
+          "reason": "Direct quote from policy_03_customer_support_sla.txt, page/chunk 1"
+        }
+      ],
+      "sources": [
+        "policy_03_customer_support_sla.txt",
+        "policy_09_incident_response.txt",
+        "policy_04_data_privacy_policy.txt",
+        "business_continuity_runbook.pdf",
+        "policy_08_information_security_standard.txt"
+      ]
+    },
+    {
+      "question": "When may employees access customer personal data?",
+      "answer": "Employees may access customer personal data for an approved business purpose, as stated in the Data Privacy Policy [n1].",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "Employees may access customer personal data for an approved business purpose",
+          "supported": true,
+          "evidence": "Customer personal data must be accessed only for an approved business purpose.",
+          "reason": "Directly stated in the Data Privacy Policy"
+        }
+      ],
+      "sources": [
+        "policy_04_data_privacy_policy.txt",
+        "policy_01_travel_policy.txt",
+        "policy_06_crm_update_procedure.txt",
+        "vendor_onboarding_guide.docx",
+        "policy_08_information_security_standard.txt"
+      ]
+    },
+    {
+      "question": "Can employees share customer personal data in public channels?",
+      "answer": "I do not have enough information in the indexed documents to answer that.",
+      "generation_method": "local_ollama_grounded",
+      "abstained": true,
+      "evaluation_status": "abstained",
+      "faithfulness_score": null,
+      "supported_claims": 0,
+      "total_claims": 0,
+      "claims": [],
+      "sources": [
+        "policy_04_data_privacy_policy.txt",
+        "policy_06_crm_update_procedure.txt",
+        "policy_08_information_security_standard.txt",
+        "policy_01_travel_policy.txt",
+        "business_continuity_runbook.pdf"
+      ]
+    },
+    {
+      "question": "Who should receive reports of suspected customer data exposure?",
+      "answer": "Security should receive reports of suspected customer data exposure [n1].",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "Security should receive reports of suspected customer data exposure",
+          "supported": true,
+          "evidence": "Report suspected exposure to Security.",
+          "reason": "Direct quote from policy_04_data_privacy_policy.txt"
+        }
+      ],
+      "sources": [
+        "policy_04_data_privacy_policy.txt",
+        "policy_03_customer_support_sla.txt",
+        "business_continuity_runbook.pdf",
+        "policy_02_sales_report_guide.txt",
+        "policy_06_crm_update_procedure.txt"
+      ]
+    },
+    {
+      "question": "What information must a refund request contain?",
+      "answer": "A refund request must contain transaction reference and reason [policy_05_refund_policy.txt, page/chunk 1].",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "A refund request must contain transaction reference and reason",
+          "supported": true,
+          "evidence": "Refund requests must include transaction reference and reason.",
+          "reason": "Direct quote from policy_05_refund_policy.txt, page/chunk 1"
+        }
+      ],
+      "sources": [
+        "policy_05_refund_policy.txt",
+        "business_continuity_runbook.pdf",
+        "policy_02_sales_report_guide.txt",
+        "procurement_approval_matrix.json",
+        "policy_10_expense_policy.txt"
+      ]
+    },
+    {
+      "question": "Which team verifies payment status for refund requests?",
+      "answer": "I do not have enough information in the indexed documents to answer that.",
+      "generation_method": "local_ollama_grounded",
+      "abstained": true,
+      "evaluation_status": "abstained",
+      "faithfulness_score": null,
+      "supported_claims": 0,
+      "total_claims": 0,
+      "claims": [],
+      "sources": [
+        "policy_05_refund_policy.txt",
+        "business_continuity_runbook.pdf",
+        "policy_02_sales_report_guide.txt",
+        "procurement_approval_matrix.json",
+        "vendor_onboarding_guide.docx"
+      ]
+    },
+    {
+      "question": "Who reviews refunds that exceed the local approval threshold?",
+      "answer": "Finance reviews refunds that exceed the local approval threshold. [n] policy_05_refund_policy.txt | Page/chunk: 1",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "Finance reviews refunds that exceed the local approval threshold.",
+          "supported": true,
+          "evidence": "Refunds above the local approval threshold require Finance review.",
+          "reason": "Direct quote from policy_05_refund_policy.txt"
+        }
+      ],
+      "sources": [
+        "policy_05_refund_policy.txt",
+        "procurement_approval_matrix.json",
+        "policy_02_sales_report_guide.txt",
+        "policy_10_expense_policy.txt",
+        "vendor_onboarding_guide.docx"
+      ]
+    },
+    {
+      "question": "What must be true of customer record changes in the CRM?",
+      "answer": "Customer record changes must be traceable, and material account changes require manager approval [policy_06_crm_update_procedure.txt, page/chunk 1].",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "Material account changes require manager approval",
+          "supported": true,
+          "evidence": "Material account changes require manager approval.",
+          "reason": "Direct quote from policy_06_crm_update_procedure.txt, page/chunk 1"
+        }
+      ],
+      "sources": [
+        "policy_06_crm_update_procedure.txt",
+        "business_continuity_runbook.pdf",
+        "policy_04_data_privacy_policy.txt",
+        "data_retention_schedule.csv",
+        "policy_09_incident_response.txt"
+      ]
+    },
+    {
+      "question": "What should employees verify before updating a customer record?",
+      "answer": "Before updating a customer record, employees should verify the customer identifier [policy_06_crm_update_procedure.txt, page/chunk 1].",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "Before updating a customer record, employees should verify the customer identifier",
+          "supported": true,
+          "evidence": "Verify the customer identifier before updating.",
+          "reason": "Direct quote from policy_06_crm_update_procedure.txt, page/chunk 1"
+        }
+      ],
+      "sources": [
+        "policy_06_crm_update_procedure.txt",
+        "policy_01_travel_policy.txt",
+        "vendor_onboarding_guide.docx",
+        "business_continuity_runbook.pdf",
+        "data_retention_schedule.csv"
+      ]
+    },
+    {
+      "question": "Who must approve material customer account changes?",
+      "answer": "Manager approval is required for material account changes [policy_06_crm_update_procedure.txt, page/chunk 1].",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "Manager approval is required for material account changes",
+          "supported": true,
+          "evidence": "Material account changes require manager approval.",
+          "reason": "The context directly supports this claim."
+        }
+      ],
+      "sources": [
+        "policy_06_crm_update_procedure.txt",
+        "policy_04_data_privacy_policy.txt",
+        "policy_05_refund_policy.txt",
+        "policy_10_expense_policy.txt",
+        "vendor_onboarding_guide.docx"
+      ]
+    },
+    {
+      "question": "What qualities should candidate evaluations follow?",
+      "answer": "Candidate evaluations should be job-related, consistent, and reviewed by a human [policy_07_hiring_evaluation_guidance.txt, page/chunk 1].",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "Candidate evaluations should be reviewed by a human",
+          "supported": true,
+          "evidence": "Candidate evaluations must be reviewed by a human.",
+          "reason": "Direct quote from policy_07_hiring_evaluation_guidance.txt"
+        }
+      ],
+      "sources": [
+        "policy_07_hiring_evaluation_guidance.txt",
+        "vendor_onboarding_guide.docx",
+        "policy_01_travel_policy.txt",
+        "business_continuity_runbook.pdf",
+        "procurement_approval_matrix.json"
+      ]
+    },
+    {
+      "question": "Who must review candidate evaluations?",
+      "answer": "I do not have enough information in the indexed documents to answer that.",
+      "generation_method": "local_ollama_grounded",
+      "abstained": true,
+      "evaluation_status": "abstained",
+      "faithfulness_score": null,
+      "supported_claims": 0,
+      "total_claims": 0,
+      "claims": [],
+      "sources": [
+        "policy_07_hiring_evaluation_guidance.txt",
+        "vendor_onboarding_guide.docx",
+        "policy_05_refund_policy.txt",
+        "business_continuity_runbook.pdf",
+        "procurement_approval_matrix.json"
+      ]
+    },
+    {
+      "question": "Can an automated system make the final hiring decision or infer protected characteristics?",
+      "answer": "I do not have enough information in the indexed documents to answer that.",
+      "generation_method": "local_ollama_grounded",
+      "abstained": true,
+      "evaluation_status": "abstained",
+      "faithfulness_score": null,
+      "supported_claims": 0,
+      "total_claims": 0,
+      "claims": [],
+      "sources": [
+        "policy_07_hiring_evaluation_guidance.txt",
+        "vendor_onboarding_guide.docx",
+        "policy_08_information_security_standard.txt",
+        "policy_04_data_privacy_policy.txt",
+        "policy_03_customer_support_sla.txt"
+      ]
+    },
+    {
+      "question": "Which authentication method does the information security standard require?",
+      "answer": "I do not have enough information in the indexed documents to answer that.",
+      "generation_method": "local_ollama_grounded",
+      "abstained": true,
+      "evaluation_status": "abstained",
+      "faithfulness_score": null,
+      "supported_claims": 0,
+      "total_claims": 0,
+      "claims": [],
+      "sources": [
+        "policy_08_information_security_standard.txt",
+        "policy_04_data_privacy_policy.txt",
+        "policy_03_customer_support_sla.txt",
+        "policy_09_incident_response.txt",
+        "business_continuity_runbook.pdf"
+      ]
+    },
+    {
+      "question": "Should employees share passwords or API keys?",
+      "answer": "Never share passwords or API keys [n1].",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "Employees should never share passwords or API keys",
+          "supported": true,
+          "evidence": "Never share passwords or API keys.",
+          "reason": "Policy 08, Information Security Standard"
+        }
+      ],
+      "sources": [
+        "policy_08_information_security_standard.txt",
+        "policy_01_travel_policy.txt",
+        "policy_04_data_privacy_policy.txt",
+        "policy_07_hiring_evaluation_guidance.txt",
+        "vendor_onboarding_guide.docx"
+      ]
+    },
+    {
+      "question": "Where should suspicious links and unexpected access requests be reported?",
+      "answer": "Suspicious links and unexpected access requests should be reported to the security team [policy_08_information_security_standard.txt, page/chunk 1].",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "Suspicious links and unexpected access requests should be reported to the security team",
+          "supported": true,
+          "evidence": "Report suspicious links and unexpected access requests to the security team.",
+          "reason": ""
+        }
+      ],
+      "sources": [
+        "policy_08_information_security_standard.txt",
+        "vendor_onboarding_guide.docx",
+        "business_continuity_runbook.pdf",
+        "policy_04_data_privacy_policy.txt",
+        "policy_05_refund_policy.txt"
+      ]
+    },
+    {
+      "question": "Which details should be recorded when an incident occurs?",
+      "answer": "The details that should be recorded when an incident occurs are:\n\n* Incident scope\n* Affected service\n* Impact\n* Owner\n* Recovery steps\n* Validation evidence\n* Relevant logs\n* Corrective actions to closure [n1, n2, n3, n4].",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 0.875,
+      "supported_claims": 7,
+      "total_claims": 8,
+      "claims": [
+        {
+          "claim": "Incident scope",
+          "supported": true,
+          "evidence": "Record incident scope, affected service, impact and owner.",
+          "reason": ""
+        },
+        {
+          "claim": "Affected service",
+          "supported": true,
+          "evidence": "Record incident scope, affected service, impact and owner.",
+          "reason": ""
+        },
+        {
+          "claim": "Impact",
+          "supported": true,
+          "evidence": "Record incident scope, affected service, impact and owner.",
+          "reason": ""
+        },
+        {
+          "claim": "Owner",
+          "supported": true,
+          "evidence": "During a major disruption, notify the incident commander and business service owner.",
+          "reason": ""
+        },
+        {
+          "claim": "Recovery steps",
+          "supported": false,
+          "reason": "The document does not mention recovery steps as a detail to be recorded when an incident occurs."
+        },
+        {
+          "claim": "Validation evidence",
+          "supported": true,
+          "evidence": "Recovery steps and validation evidence must be recorded in the incident log.",
+          "reason": ""
+        },
+        {
+          "claim": "Relevant logs",
+          "supported": true,
+          "evidence": "Preserve relevant logs.",
+          "reason": ""
+        },
+        {
+          "claim": "Corrective actions to closure",
+          "supported": true,
+          "evidence": "Conduct a post-incident review and track corrective actions to closure.",
+          "reason": ""
+        }
+      ],
+      "sources": [
+        "business_continuity_runbook.pdf",
+        "policy_09_incident_response.txt",
+        "policy_04_data_privacy_policy.txt",
+        "policy_03_customer_support_sla.txt",
+        "vendor_onboarding_guide.docx"
+      ]
+    },
+    {
+      "question": "What should employees do with relevant logs during incident response?",
+      "answer": "Employees should preserve relevant logs during incident response [policy_09_incident_response.txt, page/chunk 1].",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "Employees should preserve relevant logs during incident response",
+          "supported": true,
+          "evidence": "Preserve relevant logs.",
+          "reason": "Direct quote from policy_09_incident_response.txt, page/chunk 1"
+        }
+      ],
+      "sources": [
+        "policy_09_incident_response.txt",
+        "business_continuity_runbook.pdf",
+        "policy_03_customer_support_sla.txt",
+        "policy_01_travel_policy.txt",
+        "policy_04_data_privacy_policy.txt"
+      ]
+    },
+    {
+      "question": "Who should be notified about high-severity incidents?",
+      "answer": "The incident commander should be notified about high-severity incidents [policy_09_incident_response.txt, page/chunk 1].",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "The incident commander should be notified about high-severity incidents",
+          "supported": true,
+          "evidence": "Notify the incident commander for high-severity events.",
+          "reason": "Direct quote from policy_09_incident_response.txt, page/chunk 1"
+        }
+      ],
+      "sources": [
+        "policy_09_incident_response.txt",
+        "policy_03_customer_support_sla.txt",
+        "business_continuity_runbook.pdf",
+        "policy_04_data_privacy_policy.txt",
+        "policy_01_travel_policy.txt"
+      ]
+    },
+    {
+      "question": "What documentation must employees submit for expenses?",
+      "answer": "Submit itemised receipts and a business purpose.",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "What documentation must employees submit for expenses?",
+          "supported": true,
+          "evidence": "Expenses must follow approval limits and the travel policy.",
+          "reason": "The Expense Policy (DOC-010) states that expenses must be submitted with itemised receipts and a business purpose."
+        }
+      ],
+      "sources": [
+        "policy_01_travel_policy.txt",
+        "policy_10_expense_policy.txt",
+        "vendor_onboarding_guide.docx",
+        "policy_04_data_privacy_policy.txt",
+        "policy_06_crm_update_procedure.txt"
+      ]
+    },
+    {
+      "question": "What must expenses comply with regarding approvals?",
+      "answer": "Expenses must comply with the procurement approval matrix, which requires approval from the budget owner for spend bands under 1000, department head for spend bands between 1000 and 10000, and finance director for spend bands above 10000 [procurement_approval_matrix.json, page/chunk 1].",
+      "generation_method": "local_ollama_grounded",
+      "abstained": false,
+      "evaluation_status": "scored",
+      "faithfulness_score": 1.0,
+      "supported_claims": 1,
+      "total_claims": 1,
+      "claims": [
+        {
+          "claim": "Expenses must comply with the procurement approval matrix",
+          "supported": true,
+          "evidence": "control: Split purchases to bypass approval thresholds is prohibited.",
+          "reason": "The procurement_approval_matrix.json document explicitly states that split purchases to bypass approval thresholds is prohibited."
+        }
+      ],
+      "sources": [
+        "policy_10_expense_policy.txt",
+        "vendor_onboarding_guide.docx",
+        "policy_05_refund_policy.txt",
+        "policy_06_crm_update_procedure.txt",
+        "procurement_approval_matrix.json"
+      ]
+    },
+    {
+      "question": "Which other policy must employees follow when submitting expenses?",
+      "answer": "I do not have enough information in the indexed documents to answer that.",
+      "generation_method": "local_ollama_grounded",
+      "abstained": true,
+      "evaluation_status": "abstained",
+      "faithfulness_score": null,
+      "supported_claims": 0,
+      "total_claims": 0,
+      "claims": [],
+      "sources": [
+        "policy_10_expense_policy.txt",
+        "policy_01_travel_policy.txt",
+        "vendor_onboarding_guide.docx",
+        "policy_05_refund_policy.txt",
+        "policy_04_data_privacy_policy.txt"
+      ]
+    }
+  ],
+  "errors": []
+}

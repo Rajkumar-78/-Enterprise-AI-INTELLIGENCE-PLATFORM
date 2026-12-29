@@ -1,0 +1,122 @@
+[
+  {
+    "question": "What travel class should employees book for domestic trips?",
+    "expected_source": "travel_policy"
+  },
+  {
+    "question": "Who must approve international employee travel?",
+    "expected_source": "travel_policy"
+  },
+  {
+    "question": "How many business days are allowed for submitting travel receipts?",
+    "expected_source": "travel_policy"
+  },
+  {
+    "question": "Which source is used to prepare monthly sales reports?",
+    "expected_source": "sales_report_guide"
+  },
+  {
+    "question": "Which dimensions are used to group revenue in monthly reports?",
+    "expected_source": "sales_report_guide"
+  },
+  {
+    "question": "Who validates sales report totals before publication?",
+    "expected_source": "sales_report_guide"
+  },
+  {
+    "question": "What is the initial response deadline for a priority one incident?",
+    "expected_source": "customer_support_sla"
+  },
+  {
+    "question": "When should normal priority tickets receive an initial response?",
+    "expected_source": "customer_support_sla"
+  },
+  {
+    "question": "How quickly must security incidents be escalated?",
+    "expected_source": "customer_support_sla"
+  },
+  {
+    "question": "When may employees access customer personal data?",
+    "expected_source": "data_privacy_policy"
+  },
+  {
+    "question": "Can employees share customer personal data in public channels?",
+    "expected_source": "data_privacy_policy"
+  },
+  {
+    "question": "Who should receive reports of suspected customer data exposure?",
+    "expected_source": "data_privacy_policy"
+  },
+  {
+    "question": "What information must a refund request contain?",
+    "expected_source": "refund_policy"
+  },
+  {
+    "question": "Which team verifies payment status for refund requests?",
+    "expected_source": "refund_policy"
+  },
+  {
+    "question": "Who reviews refunds that exceed the local approval threshold?",
+    "expected_source": "refund_policy"
+  },
+  {
+    "question": "What must be true of customer record changes in the CRM?",
+    "expected_source": "crm_update_procedure"
+  },
+  {
+    "question": "What should employees verify before updating a customer record?",
+    "expected_source": "crm_update_procedure"
+  },
+  {
+    "question": "Who must approve material customer account changes?",
+    "expected_source": "crm_update_procedure"
+  },
+  {
+    "question": "What qualities should candidate evaluations follow?",
+    "expected_source": "hiring_evaluation_guidance"
+  },
+  {
+    "question": "Who must review candidate evaluations?",
+    "expected_source": "hiring_evaluation_guidance"
+  },
+  {
+    "question": "Can an automated system make the final hiring decision or infer protected characteristics?",
+    "expected_source": "hiring_evaluation_guidance"
+  },
+  {
+    "question": "Which authentication method does the information security standard require?",
+    "expected_source": "information_security_standard"
+  },
+  {
+    "question": "Should employees share passwords or API keys?",
+    "expected_source": "information_security_standard"
+  },
+  {
+    "question": "Where should suspicious links and unexpected access requests be reported?",
+    "expected_source": "information_security_standard"
+  },
+  {
+    "question": "Which details should be recorded when an incident occurs?",
+    "expected_source": "incident_response"
+  },
+  {
+    "question": "What should employees do with relevant logs during incident response?",
+    "expected_source": "incident_response"
+  },
+  {
+    "question": "Who should be notified about high-severity incidents?",
+    "expected_source": "incident_response"
+  },
+  {
+    "question": "What documentation must employees submit for expenses?",
+    "expected_source": "expense_policy"
+  },
+  {
+    "question": "What must expenses comply with regarding approvals?",
+    "expected_source": "expense_policy"
+  },
+  {
+    "question": "Which other policy must employees follow when submitting expenses?",
+    "expected_source": "expense_policy"
+  }
+]

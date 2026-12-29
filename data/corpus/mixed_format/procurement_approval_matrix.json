@@ -1,0 +1,18 @@
+{
+  "title": "Procurement Approval Matrix",
+  "rules": [
+    {
+      "spend_band": "under 1000",
+      "approval": "budget owner"
+    },
+    {
+      "spend_band": "1000 to 10000",
+      "approval": "department head"
+    },
+    {
+      "spend_band": "above 10000",
+      "approval": "finance director"
+    }
+  ],
+  "control": "Split purchases to bypass approval thresholds is prohibited."
+}

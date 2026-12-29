@@ -1,0 +1,1 @@
+Customer Support SLA\n\nPriority one incidents require an initial response within one hour. Normal priority tickets receive a response within one business day. Escalate security incidents immediately.\n\nDocument ID: DOC-003. Version: 1.0. Effective date: 2026-01-01.\n

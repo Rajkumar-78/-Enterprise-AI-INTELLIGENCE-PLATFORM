@@ -1,0 +1,56 @@
+{
+  "word2vec": {
+    "model": "Word2Vec skip-gram",
+    "documents": 56,
+    "vocabulary_size": 136,
+    "artifact": "artifacts/ticket_word2vec.model",
+    "note": "Tiny demonstration corpus; vectors are exploratory, not a production embedding model."
+  },
+  "pytorch": {
+    "model": "PyTorch EmbeddingBag-style mean pooled classifier",
+    "dataset_rows": 56,
+    "epochs": 30,
+    "final_training_loss": 0.10683958205793585,
+    "checkpoint": "artifacts/ticket_pytorch.pt",
+    "limitation": "Training metrics are not a held-out evaluation; dataset is too small for a reliable performance claim."
+  },
+  "distilbert": {
+    "model": "distilbert-base-uncased",
+    "evaluation": {
+      "eval_loss": 1.216636061668396,
+      "eval_accuracy": 0.5,
+      "eval_macro_f1": 0.43650793650793646,
+      "eval_runtime": 1.6899,
+      "eval_samples_per_second": 8.284,
+      "eval_steps_per_second": 2.367,
+      "epoch": 2.0
+    },
+    "labels": [
+      "account",
+      "billing",
+      "delivery",
+      "technical"
+    ],
+    "artifact": "artifacts/distilbert_ticket",
+    "limitation": "The 56-row demonstration ticket dataset is small; results should not be generalized to production data."
+  },
+  "glove": {
+    "embedding": "GloVe pretrained text vectors",
+    "vocabulary_size": 400000,
+    "dimension": 50,
+    "sample_tokens": [
+      "the",
+      ",",
+      ".",
+      "of",
+      "to",
+      "and",
+      "in",
+      "a",
+      "\"",
+      "'s"
+    ],
+    "source_file": "artifacts\\glove_vectors.txt",
+    "note": "Uses a user-supplied embedding file; no vectors are downloaded."
+  }
+}

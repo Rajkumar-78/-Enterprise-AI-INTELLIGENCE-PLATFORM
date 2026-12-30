@@ -13,3 +13,5 @@ reports/*.png
 *.pyc
 .pytest_cache/
 .coverage
+
+artifacts/distilbert_ticket/

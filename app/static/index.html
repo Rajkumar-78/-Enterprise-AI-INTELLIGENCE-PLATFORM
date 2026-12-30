@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -473,23 +473,23 @@ button.secondary:hover {background:#293858}
       <h2>Know your customers.<br><span>Predict what comes next.</span></h2>
       <p>Evaluate customer behaviour and identify potential churn using your trained machine-learning model.</p>
     </div>
-    <div class="workspace-art">?<small>CHURN<br>INTELLIGENCE</small></div>
+    <div class="workspace-art">AI<small>CHURN<br>INTELLIGENCE</small></div>
   </div>
   <div class="workspace-grid">
     <div class="card workspace-form">
-      <div class="workspace-heading"><span class="workspace-icon">?</span><div><h3>Customer profile</h3><p>Enter the customer details below.</p></div></div>
+      <div class="workspace-heading"><span class="workspace-icon">AI</span><div><h3>Customer profile</h3><p>Enter the customer details below.</p></div></div>
       <div class="form-grid">
         <div><label>Tenure (months)</label><input id="tenure" type="number" min="0" value="3"></div>
         <div><label>Monthly spend</label><input id="spend" type="number" min="0" value="45"></div>
         <div><label>Support tickets</label><input id="supportTicketCount" type="number" min="0" value="4"></div>
         <div><label>Contract type</label><select id="contract"><option value="month-to-month">Month-to-month</option><option value="annual">Annual</option><option value="two-year">Two-year</option></select></div>
       </div>
-      <button class="primary workspace-action" id="churnBtn" onclick="predictChurn()">? Predict customer churn</button>
+      <button class="primary workspace-action" id="churnBtn" onclick="predictChurn()">AI - Predict customer churn</button>
     </div>
     <div class="card workspace-insight">
       <span class="workspace-kicker">AI ANALYSIS</span><h3>Churn prediction</h3>
       <p>Your prediction will appear here after you submit the customer profile.</p>
-      <div class="insight-placeholder"><span>?</span><strong>Ready for analysis</strong><small>Waiting for customer information</small></div>
+      <div class="insight-placeholder"><span>i</span><strong>Ready for analysis</strong><small>Waiting for customer information</small></div>
       <div class="result" id="churnResult"></div>
     </div>
   </div>
@@ -501,20 +501,20 @@ button.secondary:hover {background:#293858}
       <h2>Understand every message.<br><span>Respond with confidence.</span></h2>
       <p>Use AI-powered ticket classification to identify customer sentiment, urgency, category and intent.</p>
     </div>
-    <div class="workspace-art">?<small>TICKET<br>INTELLIGENCE</small></div>
+    <div class="workspace-art">AI<small>TICKET<br>INTELLIGENCE</small></div>
   </div>
   <div class="workspace-grid">
     <div class="card workspace-form">
-      <div class="workspace-heading"><span class="workspace-icon">?</span><div><h3>Support message</h3><p>Enter a customer message to analyze.</p></div></div>
+      <div class="workspace-heading"><span class="workspace-icon">AI</span><div><h3>Support message</h3><p>Enter a customer message to analyze.</p></div></div>
       <label>Customer support message</label>
       <textarea id="ticketText" placeholder="Example: I was charged twice this month and need a refund."></textarea>
       <div class="ticket-hint">AI will analyze the message and return its predicted classifications.</div>
-      <button class="primary workspace-action" onclick="sendApi('/predict/ticket',{text:getFieldValue('ticketText')},'ticketResult')">? Analyze support ticket</button>
+      <button class="primary workspace-action" onclick="sendApi('/predict/ticket',{text:getFieldValue('ticketText')},'ticketResult')">AI - Analyze support ticket</button>
     </div>
     <div class="card workspace-insight">
       <span class="workspace-kicker">AI CLASSIFICATION</span><h3>Ticket analysis</h3>
       <p>Your classification results will appear here.</p>
-      <div class="insight-placeholder"><span>?</span><strong>Ready to analyze</strong><small>Submit a support message to begin</small></div>
+      <div class="insight-placeholder"><span>i</span><strong>Ready to analyze</strong><small>Submit a support message to begin</small></div>
       <div class="result" id="ticketResult"></div>
     </div>
   </div>
@@ -526,11 +526,11 @@ button.secondary:hover {background:#293858}
       <h2>Turn documents into<br><span>actionable insights.</span></h2>
       <p>Upload resumes or documents and let local AI extract skills, experience, entities and important information.</p>
     </div>
-    <div class="workspace-art">?<small>DOCUMENT<br>ANALYSIS</small></div>
+    <div class="workspace-art">AI<small>DOCUMENT<br>ANALYSIS</small></div>
   </div>
   <div class="workspace-grid">
     <div class="card workspace-form">
-      <div class="workspace-heading"><span class="workspace-icon">?</span><div><h3>Document workspace</h3><p>Choose a document and provide its content.</p></div></div>
+      <div class="workspace-heading"><span class="workspace-icon">AI</span><div><h3>Document workspace</h3><p>Choose a document and provide its content.</p></div></div>
       <label>Document type</label>
       <select id="docType"><option value="resume">Resume</option><option value="general">General document</option></select>
       <label>Paste document text</label>
@@ -541,13 +541,13 @@ button.secondary:hover {background:#293858}
         <input type="file" id="docFile" accept=".pdf,.docx,.txt">
         <button class="primary workspace-action" onclick="uploadDocument()">Upload &amp; Analyze</button>
       </div>
-      <button class="primary workspace-action" onclick="sendApi('/analyze/document',{text:getFieldValue('docText'),document_type:getFieldValue('docType')},'docResult')">? Analyze pasted text</button>
+      <button class="primary workspace-action" onclick="sendApi('/analyze/document',{text:getFieldValue('docText'),document_type:getFieldValue('docType')},'docResult')">AI - Analyze pasted text</button>
     </div>
     <div class="card workspace-insight document-insight">
       <span class="workspace-kicker">LOCAL LLAMA 3.2 AI</span>
       <h3>Document insights</h3>
       <p>Extracted information and analysis will appear here.</p>
-      <div class="insight-placeholder"><span>?</span><strong>Ready for document analysis</strong><small>Upload a file or paste text to begin</small></div>
+      <div class="insight-placeholder"><span>i</span><strong>Ready for document analysis</strong><small>Upload a file or paste text to begin</small></div>
       <div class="result" id="docResult"></div>
     </div>
   </div>
@@ -558,13 +558,13 @@ button.secondary:hover {background:#293858}
     <div><span class="workspace-kicker">RETRIEVAL AUGMENTED GENERATION</span>
       <h2>Your enterprise knowledge.<br><span>One intelligent conversation.</span></h2>
       <p>Ask questions about company policies, procedures and indexed documents. Get answers grounded in retrieved sources.</p>
-    </div><div class="workspace-art">?<small>KNOWLEDGE<br>ASSISTANT</small></div>
+    </div><div class="workspace-art">AI<small>KNOWLEDGE<br>ASSISTANT</small></div>
   </div>
   <div class="card workspace-form">
-    <div class="workspace-heading"><span class="workspace-icon">?</span><div><h3>Ask your knowledge base</h3><p>Enter a question to search enterprise knowledge.</p></div></div>
+    <div class="workspace-heading"><span class="workspace-icon">AI</span><div><h3>Ask your knowledge base</h3><p>Enter a question to search enterprise knowledge.</p></div></div>
     <label>Your question</label>
     <textarea id="question" placeholder="What is the domestic travel booking policy?"></textarea>
-    <button class="primary workspace-action" onclick="sendChat()">? Ask knowledge assistant</button>
+    <button class="primary workspace-action" onclick="sendChat()">AI - Ask knowledge assistant</button>
     <div class="result" id="chatResult"></div>
   </div>
 </section>
@@ -574,13 +574,13 @@ button.secondary:hover {background:#293858}
     <div><span class="workspace-kicker">AUTONOMOUS BUSINESS OPERATIONS</span>
       <h2>From business questions<br><span>to intelligent action.</span></h2>
       <p>Use the operations agent to retrieve business information and request controlled workflows with human review.</p>
-    </div><div class="workspace-art">?<small>OPERATIONS<br>AGENT</small></div>
+    </div><div class="workspace-art">AI<small>OPERATIONS<br>AGENT</small></div>
   </div>
   <div class="card workspace-form">
-    <div class="workspace-heading"><span class="workspace-icon">?</span><div><h3>Agent workspace</h3><p>Describe the task you want the agent to perform.</p></div></div>
+    <div class="workspace-heading"><span class="workspace-icon">AI</span><div><h3>Agent workspace</h3><p>Describe the task you want the agent to perform.</p></div></div>
     <label>What should the agent do?</label>
     <textarea id="agentText" placeholder="Show me total sales revenue"></textarea>
-    <button class="primary workspace-action" onclick="runAgent()">? Run operations agent</button>
+    <button class="primary workspace-action" onclick="runAgent()">AI - Run operations agent</button>
     <div class="result" id="agentResult"></div>
     <div id="agentActions"></div>
   </div>
@@ -591,23 +591,23 @@ button.secondary:hover {background:#293858}
     <div><span class="workspace-kicker">HUMAN-IN-THE-LOOP GOVERNANCE</span>
       <h2>Human oversight.<br><span>Responsible AI actions.</span></h2>
       <p>Review agent-requested actions before approval. Sensitive operations remain under human control.</p>
-    </div><div class="workspace-art">?<small>APPROVAL<br>CENTER</small></div>
+    </div><div class="workspace-art">AI<small>APPROVAL<br>CENTER</small></div>
   </div>
   <div class="workspace-grid">
     <div class="card workspace-form">
-      <div class="workspace-heading"><span class="workspace-icon">?</span><div><h3>Review an action</h3><p>Enter the pending action details.</p></div></div>
+      <div class="workspace-heading"><span class="workspace-icon">AI</span><div><h3>Review an action</h3><p>Enter the pending action details.</p></div></div>
       <label>Pending action ID</label>
       <input id="approvalId" placeholder="Paste action ID returned by the agent">
       <label>Reviewer</label>
       <input id="reviewer" value="web-reviewer">
-      <button class="primary workspace-action" onclick="resolveAction('approve')">? Approve action</button>
+      <button class="primary workspace-action" onclick="resolveAction('approve')">AI - Approve action</button>
       <button class="secondary workspace-action" onclick="resolveAction('reject')">Reject action</button>
       <p class="info">Demo note: Approval updates the approval record only. No external write or email is performed.</p>
     </div>
     <div class="card workspace-insight approval-insight">
       <span class="workspace-kicker">ACTION GOVERNANCE</span><h3>Review status</h3>
       <p>Approval or rejection results will appear here.</p>
-      <div class="insight-placeholder"><span>?</span><strong>Awaiting review</strong><small>Submit an action ID to continue</small></div>
+      <div class="insight-placeholder"><span>i</span><strong>Awaiting review</strong><small>Submit an action ID to continue</small></div>
       <div class="result" id="approvalResult"></div>
     </div>
   </div>
@@ -776,6 +776,7 @@ checkHealth();
 </script>
 </body>
 </html>
+
 
 
 

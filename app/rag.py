@@ -244,6 +244,10 @@ def _generate_grounded_answer(query, hits):
     prompt = f"""You are a precise enterprise knowledge assistant.
 Answer the question directly using only relevant evidence from the supplied context.
 Read the entire relevant passage before deciding whether information is missing.
+Match the meaning of the question to the evidence, even when the wording is different.
+Use the single most directly relevant passage to answer the question. Do not combine separate documents unless the question explicitly requires it. Do not add related details, examples, rules or approval thresholds that the directly relevant passage does not state. Preserve the exact meaning and scope of the source. Include only facts needed to answer the question.
+For questions asking which items, dimensions or details, return the complete list stated in the most relevant passage.
+Never say the context does not answer a question when a relevant passage explicitly contains the requested information.
 If the context explicitly answers the question, provide that answer confidently.
 If the context does not answer the question, say: "I do not have enough information in the indexed documents to answer that."
 Never contradict an answer supported by the context.
@@ -292,7 +296,7 @@ def _extractive_grounded_answer(query, hits):
         "validates": "validate", "validated": "validate",
         "reviewed": "review", "reviews": "review", "reviewing": "review",
         "escalated": "escalate", "escalation": "escalate",
-        "reports": "report", "receipts": "receipt", "decisions": "decision",
+        "reports": "report", "receipts": "receipt", "decisions": "decision", "recorded": "record", "records": "record", "recording": "record", "details": "scope", "detail": "scope",
         "changes": "change", "requests": "request", "incidents": "incident",
         "evaluations": "evaluation", "expenses": "expense",
         "keys": "key", "days": "day", "monthly": "month",

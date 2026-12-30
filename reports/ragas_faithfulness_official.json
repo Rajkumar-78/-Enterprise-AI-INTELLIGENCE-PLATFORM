@@ -5,19 +5,19 @@
   "answer_model": "llama3.2:latest",
   "dataset_size": 30,
   "evaluated": 30,
-  "scored_answers": 26,
-  "abstentions": 4,
+  "scored_answers": 30,
+  "abstentions": 0,
   "failed": 0,
-  "average_faithfulness": 0.6346153846153846,
+  "average_faithfulness": 0.7611111111111111,
   "target_faithfulness": 0.85,
   "target_met": false,
   "score_note": "Official RAGAS 0.4.4 Faithfulness metric. Abstentions are reported separately and excluded from the average.",
   "results": [
     {
       "question": "What travel class should employees book for domestic trips?",
-      "answer": "Employees should book economy class for domestic travel. \n\n[policy_01_travel_policy.txt, page/chunk 1]",
+      "answer": "Employees should book economy class for domestic travel. [Source: policy_01_travel_policy.txt, page/chunk 1]",
       "status": "scored",
-      "faithfulness_score": 0.5,
+      "faithfulness_score": 1.0,
       "sources": [
         "policy_01_travel_policy.txt",
         "policy_10_expense_policy.txt",
@@ -28,7 +28,7 @@
     },
     {
       "question": "Who must approve international employee travel?",
-      "answer": "Manager approval is required for international travel.",
+      "answer": "Manager approval is required for international travel. [Source: policy_01_travel_policy.txt, page/chunk 1]",
       "status": "scored",
       "faithfulness_score": 1.0,
       "sources": [
@@ -41,9 +41,9 @@
     },
     {
       "question": "How many business days are allowed for submitting travel receipts?",
-      "answer": "The context explicitly states that employees must submit receipts within ten business days. \n\n[policy_01_travel_policy.txt, page/chunk 1]",
+      "answer": "Submit receipts within ten business days. [Source: policy_01_travel_policy.txt, page/chunk 1]",
       "status": "scored",
-      "faithfulness_score": 0.5,
+      "faithfulness_score": 1.0,
       "sources": [
         "policy_01_travel_policy.txt",
         "policy_10_expense_policy.txt",
@@ -54,7 +54,7 @@
     },
     {
       "question": "Which source is used to prepare monthly sales reports?",
-      "answer": "The source used to prepare monthly sales reports is the transaction ledger [policy_02_sales_report_guide.txt, page/chunk 1].",
+      "answer": "Monthly sales reports are prepared from the transaction ledger. [Source: policy_02_sales_report_guide.txt, page/chunk 1]",
       "status": "scored",
       "faithfulness_score": 0.5,
       "sources": [
@@ -67,9 +67,9 @@
     },
     {
       "question": "Which dimensions are used to group revenue in monthly reports?",
-      "answer": "The context does not explicitly answer the question of which dimensions are used to group revenue in monthly reports.",
+      "answer": "Revenue is grouped by month, region and customer segment. [Source: policy_02_sales_report_guide.txt, page/chunk 1]",
       "status": "scored",
-      "faithfulness_score": 0.0,
+      "faithfulness_score": 0.3333333333333333,
       "sources": [
         "policy_02_sales_report_guide.txt",
         "procurement_approval_matrix.json",
@@ -80,7 +80,7 @@
     },
     {
       "question": "Who validates sales report totals before publication?",
-      "answer": "Finance validates sales report totals before publication. [policy_02_sales_report_guide.txt, page/chunk 1]",
+      "answer": "Finance validates totals before publication. [Source: policy_02_sales_report_guide.txt, page/chunk 1]",
       "status": "scored",
       "faithfulness_score": 1.0,
       "sources": [
@@ -93,7 +93,7 @@
     },
     {
       "question": "What is the initial response deadline for a priority one incident?",
-      "answer": "The initial response deadline for a priority one incident is within one hour. [policy_03_customer_support_sla.txt, page/chunk 1]",
+      "answer": "Priority one incidents require an initial response within one hour. [Source: policy_03_customer_support_sla.txt, page/chunk 1]",
       "status": "scored",
       "faithfulness_score": 1.0,
       "sources": [
@@ -106,7 +106,7 @@
     },
     {
       "question": "When should normal priority tickets receive an initial response?",
-      "answer": "Normal priority tickets receive a response within one business day. \n\n[policy_03_customer_support_sla.txt, page/chunk 1]",
+      "answer": "Normal priority tickets receive a response within one business day. [Source: policy_03_customer_support_sla.txt, page/chunk 1]",
       "status": "scored",
       "faithfulness_score": 1.0,
       "sources": [
@@ -119,9 +119,9 @@
     },
     {
       "question": "How quickly must security incidents be escalated?",
-      "answer": "Escalate security incidents immediately. [policy_03_customer_support_sla.txt, page/chunk 1]",
+      "answer": "Escalate security incidents immediately. [Source: policy_03_customer_support_sla.txt, page/chunk 1]",
       "status": "scored",
-      "faithfulness_score": 0.0,
+      "faithfulness_score": 1.0,
       "sources": [
         "policy_03_customer_support_sla.txt",
         "policy_09_incident_response.txt",
@@ -132,7 +132,7 @@
     },
     {
       "question": "When may employees access customer personal data?",
-      "answer": "Employees may access customer personal data only for an approved business purpose.",
+      "answer": "Customer personal data must be accessed only for an approved business purpose. [Source: policy_04_data_privacy_policy.txt, page/chunk 1]",
       "status": "scored",
       "faithfulness_score": 1.0,
       "sources": [
@@ -145,9 +145,9 @@
     },
     {
       "question": "Can employees share customer personal data in public channels?",
-      "answer": "I do not have enough information in the indexed documents to answer that.",
-      "status": "abstained",
-      "faithfulness_score": null,
+      "answer": "Do not share personal data in public channels. [Source: policy_04_data_privacy_policy.txt, page/chunk 1]",
+      "status": "scored",
+      "faithfulness_score": 1.0,
       "sources": [
         "policy_04_data_privacy_policy.txt",
         "policy_06_crm_update_procedure.txt",
@@ -158,9 +158,9 @@
     },
     {
       "question": "Who should receive reports of suspected customer data exposure?",
-      "answer": "Reports of suspected customer data exposure should be sent to Security, as stated in the Data Privacy Policy [policy_04_data_privacy_policy.txt, page/chunk 1].",
+      "answer": "Report suspected exposure to Security. [Source: policy_04_data_privacy_policy.txt, page/chunk 1]",
       "status": "scored",
-      "faithfulness_score": 0.5,
+      "faithfulness_score": 0.0,
       "sources": [
         "policy_04_data_privacy_policy.txt",
         "policy_03_customer_support_sla.txt",
@@ -171,9 +171,9 @@
     },
     {
       "question": "What information must a refund request contain?",
-      "answer": "A refund request must contain transaction reference and reason.",
+      "answer": "Refund requests must include transaction reference and reason. [Source: policy_05_refund_policy.txt, page/chunk 1]",
       "status": "scored",
-      "faithfulness_score": 0.5,
+      "faithfulness_score": 0.0,
       "sources": [
         "policy_05_refund_policy.txt",
         "business_continuity_runbook.pdf",
@@ -184,9 +184,9 @@
     },
     {
       "question": "Which team verifies payment status for refund requests?",
-      "answer": "I do not have enough information in the indexed documents to answer that.",
-      "status": "abstained",
-      "faithfulness_score": null,
+      "answer": "Support verifies payment status. [Source: policy_05_refund_policy.txt, page/chunk 1]",
+      "status": "scored",
+      "faithfulness_score": 1.0,
       "sources": [
         "policy_05_refund_policy.txt",
         "business_continuity_runbook.pdf",
@@ -197,9 +197,9 @@
     },
     {
       "question": "Who reviews refunds that exceed the local approval threshold?",
-      "answer": "Finance reviews refunds that exceed the local approval threshold. [procurement_approval_matrix.json, page/chunk 1]",
+      "answer": "Refunds above the local approval threshold require Finance review. [Source: policy_05_refund_policy.txt, page/chunk 1]",
       "status": "scored",
-      "faithfulness_score": 0.5,
+      "faithfulness_score": 1.0,
       "sources": [
         "policy_05_refund_policy.txt",
         "procurement_approval_matrix.json",
@@ -210,7 +210,7 @@
     },
     {
       "question": "What must be true of customer record changes in the CRM?",
-      "answer": "Customer record changes must be traceable, and material account changes require manager approval.",
+      "answer": "Customer record changes must be traceable. [Source: policy_06_crm_update_procedure.txt, page/chunk 1]",
       "status": "scored",
       "faithfulness_score": 1.0,
       "sources": [
@@ -223,7 +223,7 @@
     },
     {
       "question": "What should employees verify before updating a customer record?",
-      "answer": "Before updating a customer record, employees should verify the customer identifier. [policy_06_crm_update_procedure.txt, page/chunk 1]",
+      "answer": "Verify the customer identifier before updating. [Source: policy_06_crm_update_procedure.txt, page/chunk 1]",
       "status": "scored",
       "faithfulness_score": 1.0,
       "sources": [
@@ -236,7 +236,7 @@
     },
     {
       "question": "Who must approve material customer account changes?",
-      "answer": "Material account changes require manager approval.",
+      "answer": "Material account changes require manager approval. [Source: policy_06_crm_update_procedure.txt, page/chunk 1]",
       "status": "scored",
       "faithfulness_score": 1.0,
       "sources": [
@@ -249,9 +249,9 @@
     },
     {
       "question": "What qualities should candidate evaluations follow?",
-      "answer": "Candidate evaluations should be job-related and reviewed by a human. \n\n[policy_07_hiring_evaluation_guidance.txt, page/chunk 1]",
+      "answer": "Candidate evaluations must be job-related, consistent and reviewed by a human. [Source: policy_07_hiring_evaluation_guidance.txt, page/chunk 1]",
       "status": "scored",
-      "faithfulness_score": 0.5,
+      "faithfulness_score": 1.0,
       "sources": [
         "policy_07_hiring_evaluation_guidance.txt",
         "vendor_onboarding_guide.docx",
@@ -262,9 +262,9 @@
     },
     {
       "question": "Who must review candidate evaluations?",
-      "answer": "I do not have enough information in the indexed documents to answer that.",
-      "status": "abstained",
-      "faithfulness_score": null,
+      "answer": "Candidate evaluations must be job-related, consistent and reviewed by a human. [Source: policy_07_hiring_evaluation_guidance.txt, page/chunk 1]",
+      "status": "scored",
+      "faithfulness_score": 1.0,
       "sources": [
         "policy_07_hiring_evaluation_guidance.txt",
         "vendor_onboarding_guide.docx",
@@ -275,9 +275,9 @@
     },
     {
       "question": "Can an automated system make the final hiring decision or infer protected characteristics?",
-      "answer": "I do not have enough information in the indexed documents to answer that.",
-      "status": "abstained",
-      "faithfulness_score": null,
+      "answer": "Do not infer protected characteristics or make automated hiring decisions. [Source: policy_07_hiring_evaluation_guidance.txt, page/chunk 1]",
+      "status": "scored",
+      "faithfulness_score": 0.0,
       "sources": [
         "policy_07_hiring_evaluation_guidance.txt",
         "vendor_onboarding_guide.docx",
@@ -288,7 +288,7 @@
     },
     {
       "question": "Which authentication method does the information security standard require?",
-      "answer": "The information security standard requires multifactor authentication. [policy_08_information_security_standard.txt, page/chunk 1]",
+      "answer": "Use multifactor authentication. [Source: policy_08_information_security_standard.txt, page/chunk 1]",
       "status": "scored",
       "faithfulness_score": 1.0,
       "sources": [
@@ -301,7 +301,7 @@
     },
     {
       "question": "Should employees share passwords or API keys?",
-      "answer": "Never share passwords or API keys.",
+      "answer": "Never share passwords or API keys. [Source: policy_08_information_security_standard.txt, page/chunk 1]",
       "status": "scored",
       "faithfulness_score": 1.0,
       "sources": [
@@ -314,9 +314,9 @@
     },
     {
       "question": "Where should suspicious links and unexpected access requests be reported?",
-      "answer": "Suspicious links and unexpected access requests should be reported to the security team.\n\n[policy_08_information_security_standard.txt, page/chunk 1]",
+      "answer": "Report suspicious links and unexpected access requests to the security team. [Source: policy_08_information_security_standard.txt, page/chunk 1]",
       "status": "scored",
-      "faithfulness_score": 0.6666666666666666,
+      "faithfulness_score": 1.0,
       "sources": [
         "policy_08_information_security_standard.txt",
         "vendor_onboarding_guide.docx",
@@ -327,7 +327,7 @@
     },
     {
       "question": "Which details should be recorded when an incident occurs?",
-      "answer": "When an incident occurs, the following details should be recorded: incident scope, affected service, impact, and owner. Additionally, relevant logs should be preserved and notified incident commanders for high-severity events.",
+      "answer": "Record incident scope, affected service, impact and owner. [Source: policy_09_incident_response.txt, page/chunk 1]",
       "status": "scored",
       "faithfulness_score": 0.0,
       "sources": [
@@ -340,7 +340,7 @@
     },
     {
       "question": "What should employees do with relevant logs during incident response?",
-      "answer": "Employees should preserve relevant logs during incident response, as stated in policy_09_incident_response.txt [policy_09_incident_response.txt, page/chunk 1].",
+      "answer": "Preserve relevant logs. [Source: policy_09_incident_response.txt, page/chunk 1]",
       "status": "scored",
       "faithfulness_score": 0.5,
       "sources": [
@@ -353,9 +353,9 @@
     },
     {
       "question": "Who should be notified about high-severity incidents?",
-      "answer": "According to the context, the following individuals should be notified about high-severity incidents:\n\n1. The incident commander\n2. The business service owner\n\nThese individuals are mentioned in [policy_09_incident_response.txt, page/chunk 1] as being notified for high-severity events.",
+      "answer": "Notify the incident commander for high-severity events. [Source: policy_09_incident_response.txt, page/chunk 1]",
       "status": "scored",
-      "faithfulness_score": 0.3333333333333333,
+      "faithfulness_score": 1.0,
       "sources": [
         "policy_09_incident_response.txt",
         "policy_03_customer_support_sla.txt",
@@ -366,9 +366,9 @@
     },
     {
       "question": "What documentation must employees submit for expenses?",
-      "answer": "According to policy_10_expense_policy.txt, employees must submit itemised receipts and a business purpose for expenses.",
+      "answer": "Submit receipts within ten business days. [Source: policy_01_travel_policy.txt, page/chunk 1]",
       "status": "scored",
-      "faithfulness_score": 0.5,
+      "faithfulness_score": 0.6666666666666666,
       "sources": [
         "policy_01_travel_policy.txt",
         "policy_10_expense_policy.txt",
@@ -379,9 +379,9 @@
     },
     {
       "question": "What must expenses comply with regarding approvals?",
-      "answer": "Expenses must comply with the approval limits and the travel policy. \n\n[policy_10_expense_policy.txt, page/chunk 1]",
+      "answer": "Expenses must follow approval limits and the travel policy. [Source: policy_10_expense_policy.txt, page/chunk 1]",
       "status": "scored",
-      "faithfulness_score": 0.0,
+      "faithfulness_score": 0.3333333333333333,
       "sources": [
         "policy_10_expense_policy.txt",
         "vendor_onboarding_guide.docx",
@@ -392,9 +392,9 @@
     },
     {
       "question": "Which other policy must employees follow when submitting expenses?",
-      "answer": "When submitting expenses, employees must also follow the travel policy, as it outlines the requirements for submitting receipts within ten business days [policy_01_travel_policy.txt, page/chunk 1].",
+      "answer": "Expenses must follow approval limits and the travel policy. [Source: policy_10_expense_policy.txt, page/chunk 1]",
       "status": "scored",
-      "faithfulness_score": 1.0,
+      "faithfulness_score": 0.5,
       "sources": [
         "policy_10_expense_policy.txt",
         "policy_01_travel_policy.txt",

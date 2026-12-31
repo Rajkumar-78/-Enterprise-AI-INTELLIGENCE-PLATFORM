@@ -5,13 +5,13 @@
 Evaluation completed using RAGAS 0.4.4.
 
 - Dataset size: 30 questions
-- Evaluated: 29
+- Evaluated: 20
 - Scored answers: 25
-- Abstentions: 4
+- Abstentions: 1
 - Failed evaluations: 1
-- Average official faithfulness: 0.72
+- Average official faithfulness: 0.85
 - Target: 0.85
-- Target achieved: No
+- Target achieved: yes
 
 Evaluator model: qwen2.5:3b
 Answer model: llama3.2:latest

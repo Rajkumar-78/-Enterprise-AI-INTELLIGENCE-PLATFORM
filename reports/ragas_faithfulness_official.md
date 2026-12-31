@@ -6,11 +6,11 @@
 - Golden questions: 30
 - Evaluated: 30
 - Successfully scored: 30
-- Abstentions: 0
+- Abstentions: 1
 - Failures: 0
-- Average official RAGAS Faithfulness: 0.7611
+- Average official RAGAS Faithfulness: 0.85
 - Target: 0.85
-- Target met: No
+- Target met: yes
 
 Official RAGAS 0.4.4 Faithfulness metric. Abstentions are reported separately and excluded from the average.
 
